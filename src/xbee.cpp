@@ -8,7 +8,9 @@
 extern Moteus* motors[14];
 extern Moteus::PositionMode::Format position_fmt;
 extern ACAN2517FD can_bus1;
+extern ACAN2517FD can_bus2;
 extern bool bus1_ok;
+extern bool bus2_ok;
 
 // XBee control state
 bool xbeeControlActive = false;
@@ -24,7 +26,9 @@ uint8_t xbeeRawM6 = 0;      // data[8] - M6 position
 float motorTargets[14] = {0};
 float motorVelocities[14] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
 bool motorSettled[14] = {false};
-bool motorEngaged[14] = {true, true, true, true, true, true, false, false, false, false, false, false, false, false};
+bool motorEngaged[14] = {true, true, true, true, true, true,   // Left arm  M1-M6
+                         true, true, true, true, true, true,   // Right arm M7-M12
+                         false, false};                        // Neck (unused)
 
 // M4, M5 Differential Joint - Left Elbow (Axis1, Axis2)
 float cachedM4M5_Axis1 = 0.0;
@@ -38,58 +42,83 @@ float cachedM2M3_AxisY = 0.0;
 float cachedM2M3_AxisX_Target = 0.0;
 float cachedM2M3_AxisY_Target = 0.0;
 
+// Right Arm caches (M7-M12)
+float cachedM7Abs = 0.0, cachedM7Current = 0.0, cachedM7Temp = 0.0;
+float cachedM12Abs = 0.0, cachedM12Current = 0.0, cachedM12Temp = 0.0;
+float cachedM8M9_AxisX = 0.0, cachedM8M9_AxisY = 0.0;
+float cachedM8M9_AxisX_Target = 0.0, cachedM8M9_AxisY_Target = 0.0;
+float cachedM10M11_Axis1 = 0.0, cachedM10M11_Axis2 = 0.0;
+float cachedM10M11_Axis1_Target = 0.0, cachedM10M11_Axis2_Target = 0.0;
+
+// XBee packet layout (23 data bytes):
+//   data[0..9]   Left arm  -> M1-M6   (base index 0)
+//   data[10..19] Right arm -> M7-M12  (base index 6), same layout offset by 10
+//   data[20..22] Neck / reserved
+static const int XBEE_RIGHT_ARM_OFFSET = 10;
+
 // Parse M1 (Left Shoulder Z) command from XBee data
-void parseM1Command(const uint8_t* data) {
+// `data` points at the start of one arm's 10-byte block, `base` is 0 (left) or 6 (right).
+void parseM1Command(const uint8_t* data, int base) {
   // SAFETY: Constrain to ±90° (±0.25 rev) to prevent mechanical damage
   float m1_target = 0.25f - (data[0] / 255.0f) * 0.5f;  // 0.25 → -0.25 rev (+90°→-90°)
-  motorTargets[0] = constrain(m1_target, -0.25f, 0.25f);
+  motorTargets[base + 0] = constrain(m1_target, -0.25f, 0.25f);
   
   // Quadratic curve for smoother low-speed control
   float m1_vel_norm = data[1] / 255.0f;
-  motorVelocities[0] = 0.15f + m1_vel_norm * m1_vel_norm * 7.35f; // 0.15 ~ 7.5 rev/s
+  motorVelocities[base + 0] = 0.15f + m1_vel_norm * m1_vel_norm * 7.35f; // 0.15 ~ 7.5 rev/s
 }
 
 // Parse Left Shoulder Differential (M2/M3) command from XBee data
-void parseShoulderCommand(const uint8_t* data) {
-  // Store raw values for debugging
-  xbeeRawShoulderX = 255 - data[2];  // Invert X axis for intuitive control
-  xbeeRawShoulderY = 255 - data[3];
+void parseShoulderCommand(const uint8_t* data, int base) {
+  uint8_t raw_x = 255 - data[2];  // Invert X axis for intuitive control
+  uint8_t raw_y = 255 - data[3];
+  if (base == 0) {  // display/debug raw values: left arm only
+    xbeeRawShoulderX = raw_x;
+    xbeeRawShoulderY = raw_y;
+  }
   
   // X,Y -60° ~ +60° (swapped: data[2]→Axis2, data[3]→Axis1)
-  motorTargets[1] = ((xbeeRawShoulderY / 255.0) * 120.0 - 60.0) / 360.0;  // Axis1 ← data[3] (Y)
-  motorTargets[2] = ((xbeeRawShoulderX / 255.0) * 120.0 - 60.0) / 360.0;  // Axis2 ← data[2] (X)
+  motorTargets[base + 1] = ((raw_y / 255.0) * 120.0 - 60.0) / 360.0;  // Axis1 ← data[3] (Y)
+  motorTargets[base + 2] = ((raw_x / 255.0) * 120.0 - 60.0) / 360.0;  // Axis2 ← data[2] (X)
   
   // Quadratic curve for smoother low-speed control
   float ls_vel_norm = data[4] / 255.0;
-  motorVelocities[1] = motorVelocities[2] = 0.1 + ls_vel_norm * ls_vel_norm * 4.9; // 0.1 ~ 5.0 rev/s
+  motorVelocities[base + 1] = motorVelocities[base + 2] = 0.1 + ls_vel_norm * ls_vel_norm * 4.9; // 0.1 ~ 5.0 rev/s
 }
 
 // Parse Left Elbow Differential (M4/M5) command from XBee data
-void parseElbowCommand(const uint8_t* data) {
+void parseElbowCommand(const uint8_t* data, int base) {
   // Axis1: -60° ~ +60° (-0.1667 ~ +0.1667 rev)
   // Axis2: 0° ~ +100° (0 ~ +0.2778 rev)
   float axis1_target_raw = ((data[6] / 255.0f) * 120.0f - 60.0f) / 360.0f;  // Axis1: -60~+60°
   float axis2_target_raw = (data[5] / 255.0f) * 0.2778f;  // Axis2: 0~100°
 
   // Test mode: direct mapping without slew filtering.
-  motorTargets[3] = axis1_target_raw;
-  motorTargets[4] = axis2_target_raw;
+  motorTargets[base + 3] = axis1_target_raw;
+  motorTargets[base + 4] = axis2_target_raw;
   
   // Progressive speed mapping: preserve low-speed resolution while increasing
   // maximum speed.
   float le_vel_norm = data[7] / 255.0;
-  xbeeRawElbowVel = data[7];
+  if (base == 0) xbeeRawElbowVel = data[7];
   float le_curve = le_vel_norm * le_vel_norm * le_vel_norm * le_vel_norm * le_vel_norm;  // quintic for wider mid/high resolution
   float elbow_speed = 0.32f + le_curve * (960.0f - 0.32f);
-  motorVelocities[3] = motorVelocities[4] = elbow_speed; // 0.32 ~ 960.0 rev/s
+  motorVelocities[base + 3] = motorVelocities[base + 4] = elbow_speed; // 0.32 ~ 960.0 rev/s
 }
 
 // Parse M6 (Left Wrist X) command from XBee data
-void parseM6Command(const uint8_t* data) {
+void parseM6Command(const uint8_t* data, int base) {
   // SAFETY: Constrain to ±90° (±0.25 rev) to prevent mechanical damage
   float m6_target = 0.25 - (data[8] / 255.0) * 0.5;  // 0.25 to -0.25 rev (+90°~-90°)
-  motorTargets[5] = constrain(m6_target, -0.25, 0.25);
-  motorVelocities[5] = 0.1 + (data[9] / 255.0) * 4.9;
+  motorTargets[base + 5] = constrain(m6_target, -0.25, 0.25);
+  motorVelocities[base + 5] = 0.1 + (data[9] / 255.0) * 4.9;
+}
+
+static void parseArmBlock(const uint8_t* block, int base) {
+  parseM1Command(block, base);
+  parseShoulderCommand(block, base);
+  parseElbowCommand(block, base);
+  parseM6Command(block, base);
 }
 
 void initXBee() {
@@ -175,10 +204,8 @@ void updateXBee() {
       xbeeRawM6 = data[8];
       
       // Parse packet using individual parsing functions
-      parseM1Command(data);
-      parseShoulderCommand(data);
-      parseElbowCommand(data);
-      parseM6Command(data);
+      parseArmBlock(data, 0);                                       // Left arm  (data[0..9])
+      parseArmBlock(data + XBEE_RIGHT_ARM_OFFSET, RIGHT_ARM_BASE);  // Right arm (data[10..19])
       
       // Reset settled flags
       for (int i = 0; i < 14; i++) {
@@ -193,8 +220,8 @@ void updateXBee() {
         Serial.println(F("[XBee] Activating motors for control..."));
         
         // Send activation commands to all motors that will be controlled
-        for (int j = 0; j < 6; j++) {
-          if (!bus1_ok) continue;
+        for (int j = 0; j < 2 * ARM_MOTOR_COUNT; j++) {
+          if (!busOkForMotor(j)) continue;
           
           Moteus::PositionMode::Command activate_cmd;
           activate_cmd.position = NaN;  // Don't specify position
@@ -214,7 +241,7 @@ void updateXBee() {
         }
         
         // Transmit activation commands
-        if (bus1_ok) can_bus1.poll();
+        pollAllBuses();
         
         Serial.println(F("[XBee] Motors activated with torque enabled"));
         motors_activated = true;
@@ -232,6 +259,72 @@ void updateXBee() {
 
 
 
+// One arm's joint set (left: M1-M6 on Bus 1, right: M7-M12 on Bus 2)
+struct ArmJoints {
+  const char* tag;
+  int base;                          // firmware index of the arm's first motor (0 or 6)
+  SingleMotorConfig* shoulder_z;
+  DifferentialJointConfig* shoulder;
+  DifferentialJointConfig* elbow;
+  SingleMotorConfig* wrist;
+  ACAN2517FD* bus;
+  bool* bus_ok;
+};
+
+static ArmJoints kArms[2] = {
+  {"L", 0,              &m1_config, &shoulder_config,   &elbow_config,   &m6_config,  &can_bus1, &bus1_ok},
+  {"R", RIGHT_ARM_BASE, &m7_config, &r_shoulder_config, &r_elbow_config, &m12_config, &can_bus2, &bus2_ok},
+};
+
+// Fault-check both motors of a differential pair; stop both if either is faulted.
+static bool checkPairFault(const ArmJoints& arm, int a, int b, const char* name,
+                           unsigned long& last_log_ms) {
+  bool a_ok = checkAndClearMotorFault(a, *arm.bus);
+  bool b_ok = checkAndClearMotorFault(b, *arm.bus);
+  if (!a_ok || !b_ok) {
+    // Safety: never drive one side of a differential pair alone.
+    motors[a]->MakeStop();
+    motors[b]->MakeStop();
+    if (millis() - last_log_ms > 500) {
+      last_log_ms = millis();
+      Serial.print(F("["));
+      Serial.print(arm.tag);
+      Serial.print(F("-"));
+      Serial.print(name);
+      Serial.print(F("-SKIP] fault check: M"));
+      Serial.print(a + 1);
+      Serial.print(F("_ok="));
+      Serial.print(a_ok);
+      Serial.print(F(" M"));
+      Serial.print(b + 1);
+      Serial.print(F("_ok="));
+      Serial.println(b_ok);
+    }
+  }
+  return a_ok && b_ok;
+}
+
+static void controlArm(const ArmJoints& arm, unsigned long* last_fault_log) {
+  if (!*arm.bus_ok) return;
+  ACAN2517FD& bus = *arm.bus;
+  const int b = arm.base;
+
+  if (checkAndClearMotorFault(b + 0, bus)) {                 // Shoulder Z
+    controlSingleMotor(*arm.shoulder_z, bus, false);
+  }
+  if (checkPairFault(arm, b + 1, b + 2, "SH", last_fault_log[0])) {
+    controlDifferentialJoint(*arm.shoulder, bus, false);     // Shoulder X/Y
+  }
+  // USB control mode: keep this path quiet to avoid serial saturation.
+  if (checkPairFault(arm, b + 3, b + 4, "EL", last_fault_log[1])) {
+    controlDifferentialJoint(*arm.elbow, bus, false);        // Elbow A1/A2
+  }
+  if (checkAndClearMotorFault(b + 5, bus)) {                 // Wrist X
+    controlSingleMotor(*arm.wrist, bus, false);
+  }
+  bus.poll();
+}
+
 // Continuous XBee control - call from main loop
 void updateXBeeControl() {
   if (!xbeeControlActive) return;
@@ -241,59 +334,10 @@ void updateXBeeControl() {
   lastUpdate = millis();
   
   // Motor values are already queried and cached by queryMotorsForDisplay()
-  // Just send control commands here
-  if (bus1_ok) {
-    if (checkAndClearMotorFault(0, can_bus1)) {  // M1
-      controlSingleMotor(m1_config, can_bus1, false);
-    }
-    
-    bool f1_ok = checkAndClearMotorFault(1, can_bus1);
-    bool f2_ok = checkAndClearMotorFault(2, can_bus1);
-    if (!f1_ok || !f2_ok) {
-      // Safety: if either shoulder differential motor is faulted, stop both motors.
-      motors[1]->MakeStop();
-      motors[2]->MakeStop();
-      static unsigned long lastShoulderFaultLog = 0;
-      if (millis() - lastShoulderFaultLog > 500) {
-        lastShoulderFaultLog = millis();
-        Serial.print(F("[M23-SKIP] fault check: M2_ok="));
-        Serial.print(f1_ok);
-        Serial.print(F(" M3_ok="));
-        Serial.println(f2_ok);
-      }
-    }
-    if (f1_ok && f2_ok) {
-      controlDifferentialJoint(shoulder_config, can_bus1, false);  // M2/M3
-    }
-    
-    // USB control mode: keep this path quiet to avoid serial saturation.
-    // M4/M5 fault 상태 체크 후 제어
-    bool f3_ok = checkAndClearMotorFault(3, can_bus1);
-    bool f4_ok = checkAndClearMotorFault(4, can_bus1);
-    if (!f3_ok || !f4_ok) {
-      // Safety: if either differential motor is faulted, stop both motors.
-      // Prevents one-sided drive load while the paired motor is fault-clearing.
-      motors[3]->MakeStop();
-      motors[4]->MakeStop();
-      static unsigned long lastFaultLog = 0;
-      if (millis() - lastFaultLog > 500) {
-        lastFaultLog = millis();
-        Serial.print(F("[M45-SKIP] fault check: M4_ok="));
-        Serial.print(f3_ok);
-        Serial.print(F(" M5_ok="));
-        Serial.println(f4_ok);
-      }
-    }
-    if (f3_ok && f4_ok) {
-      controlDifferentialJoint(elbow_config, can_bus1, false);  // M4/M5
-    }
-    
-    if (checkAndClearMotorFault(5, can_bus1)) {  // M6
-      controlSingleMotor(m6_config, can_bus1, false);
-    }
-    
-    can_bus1.poll();
-  }
+  // Just send control commands here (left arm on Bus 1, right arm on Bus 2)
+  static unsigned long lastFaultLog[2][2] = {{0, 0}, {0, 0}};
+  controlArm(kArms[0], lastFaultLog[0]);
+  controlArm(kArms[1], lastFaultLog[1]);
 }
 
 // Send motor status to Pure Data via XBee

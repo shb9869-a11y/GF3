@@ -1,6 +1,8 @@
 //——————————————————————————————————————————————————————————————————————————————
-// GF3 Robot Control System - Left Arm (6 Motors, 1 CAN-FD Bus)
-//  * Left Arm: Motors 1-6 (Shoulder 3-axis + Elbow 2-axis + Wrist 1-axis)
+// GF3 Robot Control System - Both Arms (12 Motors, 2 CAN-FD Buses)
+//  * Left Arm : Bus 1, Moteus ID 1-6 -> firmware M1-M6  (index 0-5)
+//  * Right Arm: Bus 2, Moteus ID 7-12 -> firmware M7-M12 (index 6-11)
+//  * Each arm: Shoulder 3-axis + Elbow 2-axis + Wrist 1-axis
 //  * Hardware: Teensy MicroMod, MCP2517FD CAN controller
 //  * https://mjbots.com/products/moteus-r4-11
 //——————————————————————————————————————————————————————————————————————————————
@@ -15,16 +17,18 @@
 #include "serial_commands.h"
 
 //——————————————————————————————————————————————————————————————————————————————
-//  CAN Bus Controller (1 bus)
+//  CAN Bus Controllers (2 buses)
 //——————————————————————————————————————————————————————————————————————————————
 
-ACAN2517FD can_bus1(BUS1_CS, SPI, 255);   // Motors 1-6 (Left Arm)
+ACAN2517FD can_bus1(BUS1_CS, SPI, 255);   // Left Arm  (Moteus ID 1-6)
+ACAN2517FD can_bus2(BUS2_CS, SPI, 255);   // Right Arm (Moteus ID 7-12)
 
 // CAN bus initialization status
 bool bus1_ok = false;
+bool bus2_ok = false;
 
 //——————————————————————————————————————————————————————————————————————————————
-//  Moteus Motor Controllers (6 motors)
+//  Moteus Motor Controllers (12 motors)
 //——————————————————————————————————————————————————————————————————————————————
 
 // Left Arm - Bus 1
@@ -47,11 +51,35 @@ Moteus motor4(can_bus1, makeOpts(LEFT_ELBOW_DIFF_M1));
 Moteus motor5(can_bus1, makeOpts(LEFT_ELBOW_DIFF_M2));
 Moteus motor6(can_bus1, makeOpts(LEFT_WRIST_X));
 
-// Array of motor pointers for easy iteration
+// Right Arm - Bus 2 (Moteus ID 7-12, robot-hospital 기준)
+Moteus motor7(can_bus2, makeOpts(RIGHT_SHOULDER_Z));
+Moteus motor8(can_bus2, makeOpts(RIGHT_SHOULDER_DIFF_M1));
+Moteus motor9(can_bus2, makeOpts(RIGHT_SHOULDER_DIFF_M2));
+Moteus motor10(can_bus2, makeOpts(RIGHT_ELBOW_DIFF_M1));
+Moteus motor11(can_bus2, makeOpts(RIGHT_ELBOW_DIFF_M2));
+Moteus motor12(can_bus2, makeOpts(RIGHT_WRIST_X));
+
+// Array of motor pointers for easy iteration (index 12-13 = neck, not used)
 Moteus* motors[14] = {
   &motor1, &motor2, &motor3, &motor4, &motor5, &motor6,
-  nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr
+  &motor7, &motor8, &motor9, &motor10, &motor11, &motor12,
+  nullptr, nullptr
 };
+
+// Bus helpers: firmware index 0-5 -> Bus 1, 6-11 -> Bus 2
+ACAN2517FD& busForMotor(int idx) {
+  return (idx >= RIGHT_ARM_BASE) ? can_bus2 : can_bus1;
+}
+
+bool busOkForMotor(int idx) {
+  if (idx < 0 || idx >= 2 * ARM_MOTOR_COUNT || motors[idx] == nullptr) return false;
+  return (idx >= RIGHT_ARM_BASE) ? bus2_ok : bus1_ok;
+}
+
+void pollAllBuses() {
+  if (bus1_ok) can_bus1.poll();
+  if (bus2_ok) can_bus2.poll();
+}
 
 Moteus::PositionMode::Command position_cmd[14];
 Moteus::PositionMode::Format position_fmt;
@@ -65,9 +93,9 @@ void setup() {
   Serial.begin(115200);
   delay(1000);
   Serial.println(F("=== GF3 ROBOT SYSTEM STARTUP ==="));
-  Serial.println(F("Firmware: 6-Motor Left Arm Control"));
-  Serial.println(F("Left Arm: Motors 1-6 (Bus1)"));
-  Serial.println(F("CAN Buses: 1 active (Bus1)"));
+  Serial.println(F("Firmware: 12-Motor Dual Arm Control"));
+  Serial.println(F("Left Arm : Bus1, Moteus ID 1-6 -> M1-M6"));
+  Serial.println(F("Right Arm: Bus2, Moteus ID 7-12 -> M7-M12"));
 
   // Initialize OLED display on Wire1
   Serial.println(F("[SETUP] Initializing display..."));
@@ -96,17 +124,38 @@ void setup() {
   settings.mDriverTransmitFIFOSize = 20;
   settings.mDriverReceiveFIFOSize = 20;
 
-  // Initialize Bus 1 (Motors 1-6, Left Arm)
-  Serial.print(F("[CAN] Initializing Bus 1 (Motors 1-6)... "));
-  uint32_t errorCode = can_bus1.begin(settings, NULL);
-  if (errorCode != 0) {
-    Serial.print(F("ERROR 0x")); Serial.println(errorCode, HEX);
-    Serial.println(F("WARNING: Bus 1 failed, continuing anyway"));
-    displayStatus("Bus1 WARN");
-    delay(1000);
+  // Initialize Bus 1 (Left Arm, Moteus ID 1-6)
+  if (ENABLE_LEFT_ARM) {
+    Serial.print(F("[CAN] Initializing Bus 1 (Left Arm)... "));
+    uint32_t errorCode = can_bus1.begin(settings, NULL);
+    if (errorCode != 0) {
+      Serial.print(F("ERROR 0x")); Serial.println(errorCode, HEX);
+      Serial.println(F("WARNING: Bus 1 failed, continuing anyway"));
+      displayStatus("Bus1 WARN");
+      delay(1000);
+    } else {
+      Serial.println(F("OK"));
+      bus1_ok = true;
+    }
   } else {
-    Serial.println(F("OK"));
-    bus1_ok = true;
+    Serial.println(F("[CAN] Bus 1 (Left Arm) disabled in config.h"));
+  }
+
+  // Initialize Bus 2 (Right Arm, Moteus ID 7-12)
+  if (ENABLE_RIGHT_ARM) {
+    Serial.print(F("[CAN] Initializing Bus 2 (Right Arm)... "));
+    uint32_t errorCode = can_bus2.begin(settings, NULL);
+    if (errorCode != 0) {
+      Serial.print(F("ERROR 0x")); Serial.println(errorCode, HEX);
+      Serial.println(F("WARNING: Bus 2 failed, continuing anyway"));
+      displayStatus("Bus2 WARN");
+      delay(1000);
+    } else {
+      Serial.println(F("OK"));
+      bus2_ok = true;
+    }
+  } else {
+    Serial.println(F("[CAN] Bus 2 (Right Arm) disabled in config.h"));
   }
 
   // Set up position format
@@ -121,7 +170,7 @@ void setup() {
   position_fmt.accel_limit = Moteus::kInt16;
 
   // Initialize all motor commands with safe defaults
-  for (int i = 0; i < 6; i++) {
+  for (int i = 0; i < 2 * ARM_MOTOR_COUNT; i++) {
     position_cmd[i].velocity_limit = 0.5;
     position_cmd[i].accel_limit = 0.1;
   }
@@ -135,7 +184,7 @@ void setup() {
   Serial.println(F("[Motors] Sending idle (zero torque) to motors on active buses..."));
   
   // Actually transmit the idle commands
-  if (bus1_ok) can_bus1.poll();
+  pollAllBuses();
   delay(50);  // Give motors time to process
   
   Serial.println(F("[Motors] Idle commands sent to active buses"));
@@ -161,8 +210,8 @@ void loop() {
   // Update XBee continuous control
   updateXBeeControl();
 
-  // Always poll CAN bus to receive pending responses
-  if (bus1_ok) can_bus1.poll();
+  // Always poll CAN buses to receive pending responses
+  pollAllBuses();
   
   // Handle serial commands again after heavy work to drain pending input quickly.
   processSerialCommands();

@@ -37,6 +37,12 @@ extern float cachedM2M3_AxisY;         // Calculated AxisY from M2, M3
 extern float cachedM2M3_AxisX_Target;  // Target AxisX
 extern float cachedM2M3_AxisY_Target;  // Target AxisY
 
+// Right Arm cached values (M7-M12)
+extern float cachedM7Abs, cachedM7Current, cachedM7Temp;
+extern float cachedM12Abs, cachedM12Current, cachedM12Temp;
+extern float cachedM8M9_AxisX, cachedM8M9_AxisY, cachedM8M9_AxisX_Target, cachedM8M9_AxisY_Target;
+extern float cachedM10M11_Axis1, cachedM10M11_Axis2, cachedM10M11_Axis1_Target, cachedM10M11_Axis2_Target;
+
 // XBee raw data values for display
 extern uint8_t xbeeRawM1;
 extern uint8_t xbeeRawShoulderX;

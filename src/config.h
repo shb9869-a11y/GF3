@@ -4,8 +4,10 @@
 //——————————————————————————————————————————————————————————————————————————————
 //  GF3 Robot Configuration - 14 Motors, 4 CAN-FD Buses
 //——————————————————————————————————————————————————————————————————————————————
-// Left Arm (1-6): Shoulder(3) + Elbow(2) + Wrist(1)
-// Right Arm (7-12): Shoulder(3) + Elbow(2) + Wrist(1)  
+// Left Arm : CAN Bus 1, Moteus ID 1-6 -> firmware index 0-5  (M1-M6)
+// Right Arm: CAN Bus 2, Moteus ID 7-12 -> firmware index 6-11 (M7-M12)
+//   * robot-hospital 지도(robots.yaml) 기준: 모터 번호 = CAN ID (왼팔 1-6, 오른팔 7-12).
+//   * 펌웨어/GUI 안에서는 index 0-11(M1-M12)로 구분함.
 // Neck (13-14): 2-axis differential joint
 //——————————————————————————————————————————————————————————————————————————————
 
@@ -16,8 +18,8 @@
 static const byte SPI_SCK = 13;
 static const byte SPI_SDI = 11;
 static const byte SPI_SDO = 12;
-static const byte BUS1_CS = 10;  // Motors 1-6
-static const byte BUS2_CS = 9;   // Motors 7-12
+static const byte BUS1_CS = 10;  // Left arm  (Moteus ID 1-6)
+static const byte BUS2_CS = 9;   // Right arm (Moteus ID 7-12)
 
 // SPI1 (Bus 3 & 4) - Motors 13-14
 static const byte SPI1_SCK = 27;
@@ -37,13 +39,21 @@ static const int LEFT_ELBOW_DIFF_M1 = 4;    // Differential joint motor 1
 static const int LEFT_ELBOW_DIFF_M2 = 5;    // Differential joint motor 2
 static const int LEFT_WRIST_X = 6;          // Single axis
 
-// Right Arm (Bus 2)
-static const int RIGHT_SHOULDER_Z = 7;      // Single axis
-static const int RIGHT_SHOULDER_DIFF_M1 = 8; // Differential joint motor 1
-static const int RIGHT_SHOULDER_DIFF_M2 = 9; // Differential joint motor 2
-static const int RIGHT_ELBOW_DIFF_M1 = 10;   // Differential joint motor 1
-static const int RIGHT_ELBOW_DIFF_M2 = 11;   // Differential joint motor 2
-static const int RIGHT_WRIST_X = 12;         // Single axis
+// Right Arm (Bus 2) - robot-hospital 기준 Moteus ID 7-12
+static const int RIGHT_SHOULDER_Z = 7;       // Single axis           (firmware M7)
+static const int RIGHT_SHOULDER_DIFF_M1 = 8; // Differential motor 1  (firmware M8)
+static const int RIGHT_SHOULDER_DIFF_M2 = 9; // Differential motor 2  (firmware M9)
+static const int RIGHT_ELBOW_DIFF_M1 = 10;   // Differential motor 1  (firmware M10)
+static const int RIGHT_ELBOW_DIFF_M2 = 11;   // Differential motor 2  (firmware M11)
+static const int RIGHT_WRIST_X = 12;         // Single axis           (firmware M12)
+
+//——————————————————————————————————————————————————————————————————————————————
+//  Arm Enable (한쪽 팔만 테스트할 때 false로)
+//——————————————————————————————————————————————————————————————————————————————
+static const bool ENABLE_LEFT_ARM = true;    // Bus 1
+static const bool ENABLE_RIGHT_ARM = true;   // Bus 2
+static const int ARM_MOTOR_COUNT = 6;        // motors per arm
+static const int RIGHT_ARM_BASE = 6;         // firmware index of right arm M7
 
 // Neck (Bus 3)
 static const int NECK_DIFF_M1 = 13;         // Differential joint motor 1

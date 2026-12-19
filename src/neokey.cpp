@@ -129,7 +129,7 @@ void updateNeoKey() {
       
       // Stop all motors immediately
       for (int i = 0; i < 14; i++) {
-        motors[i]->SetStop();
+        if (motors[i]) motors[i]->SetStop();
       }
       
       // Flash red LED

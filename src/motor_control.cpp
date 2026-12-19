@@ -15,6 +15,10 @@ extern float cachedM6Abs, cachedM6Current;
 extern float cachedM2M3_AxisX, cachedM2M3_AxisY, cachedM2M3_AxisX_Target, cachedM2M3_AxisY_Target;
 extern float cachedM4M5_Axis1, cachedM4M5_Axis2, cachedM4M5_Axis1_Target, cachedM4M5_Axis2_Target;
 
+// Joint label helper for logs/OLED: index 0-5 -> "L", 6-11 -> "R"
+static const char* armTag(int idx) { return (idx >= RIGHT_ARM_BASE) ? "R" : "L"; }
+static int localIndex(int idx) { return idx % ARM_MOTOR_COUNT; }  // 0-5 within an arm
+
 //——————————————————————————————————————————————————————————————————————————————
 //  Motor Configuration Definitions
 //——————————————————————————————————————————————————————————————————————————————
@@ -113,6 +117,102 @@ DifferentialJointConfig elbow_config = {
 };
 
 //——————————————————————————————————————————————————————————————————————————————
+//  Right Arm (Bus 2, Moteus ID 7-12 -> firmware M7-M12)
+//  왼팔 설정을 그대로 복사함. 방향(sign)/영점/리밋은 오른팔 실측 후 조정할 것.
+//——————————————————————————————————————————————————————————————————————————————
+
+// M7 (Right Shoulder Z)
+SingleMotorConfig m7_config = {
+    .motor_id = 6,
+    .encoder_zero = 0.5f,
+    .gear_ratio = 0.047619f,
+    .max_velocity = 7.2f,
+    .limit_min = -0.25f,
+    .limit_max = +0.25f,
+    .kp_velocity = 16.0f,
+    .max_torque = 100.0f,
+    .kp_scale = 0.25f,
+    .kd_scale = 0.25f,
+    .accel_limit = 32.0f,
+    .velocity_limit_scale = 0.6f,
+    .cache_abs = &cachedM7Abs,
+    .cache_current = &cachedM7Current,
+    .invert_direction = true   // 2026-12-18: 7번은 모터 sign -1 그대로, 컨트롤 방향만 반대로
+};
+
+// M12 (Right Wrist X)
+SingleMotorConfig m12_config = {
+    .motor_id = 11,
+    .encoder_zero = 0.5f,
+    .gear_ratio = 0.023284f,
+    .max_velocity = 2.4f,
+    .limit_min = -0.25f,
+    .limit_max = +0.25f,
+    .kp_velocity = 16.0f,
+    .max_torque = 30.0f,
+    .kp_scale = 0.25f,
+    .kd_scale = 0.25f,
+    .accel_limit = 32.0f,
+    .velocity_limit_scale = 0.6f,
+    .cache_abs = &cachedM12Abs,
+    .cache_current = &cachedM12Current
+};
+
+// M8/M9 (Right Shoulder) - Differential
+DifferentialJointConfig r_shoulder_config = {
+    .motor1_id = 7,           // M8
+    .motor2_id = 8,           // M9
+    .encoder_zero = 0.5f,
+    .gear_ratio = 0.040476f,
+    .max_velocity = 5.0f,
+    .axis1_limit_min = -0.2083f,
+    .axis1_limit_max = +0.2083f,
+    .axis2_limit_min = -0.2083f,
+    .axis2_limit_max = +0.2083f,
+    .kp_velocity = 16.0f,
+    .min_velocity = 0.12f,
+    .max_torque = 100.0f,
+    .kp_scale = 0.25f,
+    .kd_scale = 0.25f,
+    .accel_limit = 32.0f,
+    .velocity_limit_scale = 4.8f,
+    .motor_uses_external_encoder_primary = true,
+    .motor1_sign = 1.0f,   // M8: 실측 후 조정
+    .motor2_sign = 1.0f,   // M9: 실측 후 조정
+    .cache_axis1_current = &cachedM8M9_AxisX,
+    .cache_axis2_current = &cachedM8M9_AxisY,
+    .cache_axis1_target = &cachedM8M9_AxisX_Target,
+    .cache_axis2_target = &cachedM8M9_AxisY_Target
+};
+
+// M10/M11 (Right Elbow) - Differential
+DifferentialJointConfig r_elbow_config = {
+    .motor1_id = 9,           // M10
+    .motor2_id = 10,          // M11
+    .encoder_zero = 0.5f,
+    .gear_ratio = 0.0176f,
+    .max_velocity = 2.0f,
+    .axis1_limit_min = -0.2083f,
+    .axis1_limit_max = +0.2083f,
+    .axis2_limit_min = 0.0f,
+    .axis2_limit_max = +0.2778f,
+    .kp_velocity = 300.0f,
+    .min_velocity = 0.08f,
+    .max_torque = 5.0f,
+    .kp_scale = 0.25f,
+    .kd_scale = 0.25f,
+    .accel_limit = 600.0f,
+    .velocity_limit_scale = 2.0f,
+    .motor_uses_external_encoder_primary = true,
+    .motor1_sign = 1.0f,   // M10: 실측 후 조정
+    .motor2_sign = 1.0f,   // M11: 실측 후 조정
+    .cache_axis1_current = &cachedM10M11_Axis1,
+    .cache_axis2_current = &cachedM10M11_Axis2,
+    .cache_axis1_target = &cachedM10M11_Axis1_Target,
+    .cache_axis2_target = &cachedM10M11_Axis2_Target
+};
+
+//——————————————————————————————————————————————————————————————————————————————
 //  Differential Joint Control Function
 //——————————————————————————————————————————————————————————————————————————————
 
@@ -123,6 +223,11 @@ bool controlDifferentialJoint(
 ) {
     int m1_id = config.motor1_id;
     int m2_id = config.motor2_id;
+    // Joint kind within an arm (same for left M2/M3 and right M8/M9, etc.)
+    const int local1 = localIndex(m1_id);
+    const bool is_shoulder_pair = (local1 == 1);  // M2/M3 or M8/M9
+    const bool is_elbow_pair = (local1 == 3);     // M4/M5 or M10/M11
+    char status_buf[24];
     bool m1_engaged = motorEngaged[m1_id];
     bool m2_engaged = motorEngaged[m2_id];
 
@@ -172,13 +277,9 @@ bool controlDifferentialJoint(
             Serial.print(F("="));
             Serial.println(m2_fault);
         }
-        if (m1_id == 1 && m2_id == 2) {
-            displayStatus("ERR M23 FAULT");
-        } else if (m1_id == 3 && m2_id == 4) {
-            displayStatus("ERR M45 FAULT");
-        } else {
-            displayStatus("ERR DIFF FAULT");
-        }
+        snprintf(status_buf, sizeof(status_buf), "ERR %s M%d%d FAULT",
+                 armTag(m1_id), m1_id + 1, m2_id + 1);
+        displayStatus(status_buf);
         return false;
     }
     
@@ -261,11 +362,9 @@ bool controlDifferentialJoint(
         same_count[m1_id] = 0;
         if (stuck_latched[m1_id]) {
             stuck_latched[m1_id] = false;
-            if (m1_id == 3 && m2_id == 4) {
-                displayStatus("M45 ENCODER OK");
-            } else {
-                displayStatus("DIFF ENCODER OK");
-            }
+            snprintf(status_buf, sizeof(status_buf), "%s M%d%d ENC OK",
+                     armTag(m1_id), m1_id + 1, m2_id + 1);
+            displayStatus(status_buf);
         }
     }
 
@@ -280,11 +379,9 @@ bool controlDifferentialJoint(
 
     if (!stuck_latched[m1_id] && movement_commanded && same_count[m1_id] >= same_count_threshold) {
         stuck_latched[m1_id] = true;
-        if (m1_id == 3 && m2_id == 4) {
-            displayStatus("ERR M45 ENCODER");
-        } else {
-            displayStatus("ERR DIFF ENCODER");
-        }
+        snprintf(status_buf, sizeof(status_buf), "ERR %s M%d%d ENC",
+                 armTag(m1_id), m1_id + 1, m2_id + 1);
+        displayStatus(status_buf);
     }
 
     if (stuck_latched[m1_id]) {
@@ -313,8 +410,7 @@ bool controlDifferentialJoint(
     
     // Use the same differential control profile for M2/M3 and M4/M5.
     // This keeps per-joint torque/velocity limits from each config unchanged.
-    bool shoulder_or_elbow_profile =
-        ((m1_id == 1 && m2_id == 2) || (m1_id == 3 && m2_id == 4));
+    bool shoulder_or_elbow_profile = is_shoulder_pair || is_elbow_pair;
     const bool verbose_diff_debug = false;
 
     // Adaptive deadband
@@ -346,18 +442,20 @@ bool controlDifferentialJoint(
     m1_target_relative = constrain(m1_target_relative, config.axis1_limit_min, config.axis1_limit_max);
     m2_target_relative = constrain(m2_target_relative, config.axis2_limit_min, config.axis2_limit_max);
     
+    // Per-joint hold-state tracking (index by first motor of the pair)
+    static bool was_settled[14] = {false};
     if (both_settled) {
-        // M4/M5 hold 모드 진입 로그
-        if (m1_id == 3 && m2_id == 4) {
-            static bool was_settled = false;
-            if (!was_settled) {
+        // Elbow (M4/M5, M10/M11) hold 모드 진입 로그
+        if (is_elbow_pair) {
+            if (!was_settled[m1_id]) {
                 char buf[120];
                 snprintf(buf, sizeof(buf),
-                    "[M45-HOLD] SETTLED → hold mode. cur=%.1f/%.1f° tar=%.1f/%.1f°\n",
+                    "[%s-M%d%d-HOLD] SETTLED → hold mode. cur=%.1f/%.1f° tar=%.1f/%.1f°\n",
+                    armTag(m1_id), m1_id + 1, m2_id + 1,
                     axis1_current*360.0f, axis2_current*360.0f,
                     axis1_target*360.0f, axis2_target*360.0f);
                 Serial.write(buf);
-                was_settled = true;
+                was_settled[m1_id] = true;
             }
         }
         if (log_this_cycle) {
@@ -400,13 +498,12 @@ bool controlDifferentialJoint(
             motors[m2_id]->MakeStop();
         }
     } else {
-        // M4/M5 settle 상태 추적 리셋
-        if (m1_id == 3 && m2_id == 4) {
-            static bool was_settled = false;
-            if (was_settled) {
-                Serial.println(F("[M45-MOVE] Exiting hold mode → velocity control"));
-                was_settled = false;
-            }
+        // Elbow settle 상태 추적 리셋
+        if (is_elbow_pair && was_settled[m1_id]) {
+            Serial.print(F("["));
+            Serial.print(armTag(m1_id));
+            Serial.println(F("-ELBOW-MOVE] Exiting hold mode → velocity control"));
+            was_settled[m1_id] = false;
         }
         // Axis-based velocity control with INDEPENDENT limits per axis
         float axis1_err_deg = fabs(axis1_error) * 360.0;
@@ -462,7 +559,7 @@ bool controlDifferentialJoint(
         
         // DEBUG: M2/M3 (shoulder) detailed state (every 4 cycles = ~160ms)
         static uint16_t m2m3_debug_counter = 0;
-        if (verbose_diff_debug && m1_id == 1 && m2_id == 2) {
+        if (verbose_diff_debug && is_shoulder_pair) {
             m2m3_debug_counter++;
             if (m2m3_debug_counter >= 4) {
                 m2m3_debug_counter = 0;
@@ -471,14 +568,14 @@ bool controlDifferentialJoint(
                 float m3_vel_cmd = m2_velocity * dbg_vscale * config.motor2_sign;
                 float m2_vlim = m1_limit * config.velocity_limit_scale * dbg_vscale;
                 float m3_vlim = m2_limit * config.velocity_limit_scale * dbg_vscale;
-                auto m2r = motors[1]->last_result().values;
-                auto m3r = motors[2]->last_result().values;
+                auto m2r = motors[m1_id]->last_result().values;
+                auto m3r = motors[m2_id]->last_result().values;
                 char debug_buf[240];
                 snprintf(debug_buf, sizeof(debug_buf),
                     "[M23] tar=%.1f/%.1fdeg cur=%.1f/%.1fdeg err=%.1f/%.1fdeg | "
                     "pos_src=%s/%s | vel_axis=%.2f/%.2f | vel_mix=%.2f/%.2f | vel_tx=%.2f/%.2f | vlim=%.2f/%.2f | "
                     "alim=%.1f | mtq=%.1f | mode=%d/%d fault=%d/%d\n",
-                    motorTargets[1]*360.0f, motorTargets[2]*360.0f,
+                    motorTargets[m1_id]*360.0f, motorTargets[m2_id]*360.0f,
                     axis1_current*360.0f, axis2_current*360.0f,
                     axis1_error*360.0f, axis2_error*360.0f,
                     isfinite(m1_pos_raw)?"raw":"cache",
@@ -496,7 +593,7 @@ bool controlDifferentialJoint(
         }
         // DEBUG: M4/M5 (elbow) 상세 (every 4 cycles = ~160ms)
         static uint16_t m4m5_debug_counter = 0;
-        if (verbose_diff_debug && m1_id == 3 && m2_id == 4) {  // M4(차축)/M5(합축) elbow
+        if (verbose_diff_debug && is_elbow_pair) {  // elbow 차축/합축
             m4m5_debug_counter++;
             if (m4m5_debug_counter >= 4) {
                 m4m5_debug_counter = 0;
@@ -507,14 +604,14 @@ bool controlDifferentialJoint(
                 float m4_vlim = m1_limit * config.velocity_limit_scale * dbg_vscale;
                 float m5_vlim = m2_limit * config.velocity_limit_scale * dbg_vscale;
                 // 모터 실제 응답값
-                auto m4r = motors[3]->last_result().values;
-                auto m5r = motors[4]->last_result().values;
+                auto m4r = motors[m1_id]->last_result().values;
+                auto m5r = motors[m2_id]->last_result().values;
                 char debug_buf[240];
                 snprintf(debug_buf, sizeof(debug_buf),
                     "[M45] tar=%.1f/%.1f° cur=%.1f/%.1f° err=%.1f/%.1f° | "
                     "pos_src=%s/%s | vel_axis=%.2f/%.2f | vel_mix=%.2f/%.2f | vel_tx=%.2f/%.2f | vlim=%.1f/%.1f | "
                     "alim=%.1f | mtq=%.1f | mode=%d/%d fault=%d/%d\n",
-                    motorTargets[3]*360.0f, motorTargets[4]*360.0f,
+                    motorTargets[m1_id]*360.0f, motorTargets[m2_id]*360.0f,
                     axis1_current*360.0f, axis2_current*360.0f,
                     axis1_error*360.0f, axis2_error*360.0f,
                     isfinite(m1_pos_raw)?"raw":"cache",
@@ -578,6 +675,14 @@ bool controlDifferentialJoint(
 //  Single Motor Control Function
 //——————————————————————————————————————————————————————————————————————————————
 
+float controlDirectionForMotor(int motor_idx) {
+    SingleMotorConfig* cfgs[] = {&m1_config, &m6_config, &m7_config, &m12_config};
+    for (auto* c : cfgs) {
+        if (c->motor_id == motor_idx) return c->invert_direction ? -1.0f : 1.0f;
+    }
+    return 1.0f;
+}
+
 bool controlSingleMotor(SingleMotorConfig& config, ACAN2517FD& can_bus, bool log_this_cycle) {
     int motor_id = config.motor_id;
 
@@ -630,7 +735,9 @@ bool controlSingleMotor(SingleMotorConfig& config, ACAN2517FD& can_bus, bool log
     }
     
     // Get target from motorTargets array
-    float target_rel = motorTargets[motor_id];
+    // invert_direction: 컨트롤에서 온 각도를 모터 쪽 방향으로 뒤집는다 (리밋이 ±대칭이라 범위는 그대로)
+    const float dir = config.invert_direction ? -1.0f : 1.0f;
+    float target_rel = dir * motorTargets[motor_id];
     
     // Detect target change
     bool target_changed = false;
@@ -656,7 +763,7 @@ bool controlSingleMotor(SingleMotorConfig& config, ACAN2517FD& can_bus, bool log
     
     // Update cache
     if (config.cache_abs) *config.cache_abs = pos_raw;
-    if (config.cache_current) *config.cache_current = cur_rel;
+    if (config.cache_current) *config.cache_current = dir * cur_rel;  // 화면·GUI 에는 컨트롤 방향으로 표시
     
     // Calculate error (direct path - no wrapping due to physical limits)
     float diff = target_rel - cur_rel;
@@ -870,13 +977,14 @@ uint8_t getMotorTemperatureFaultCode(bool control_active) {
     
     bool any_critical = false;
     
-    // Check temperatures for motors 1-6
-    for (int i = 0; i < 6; i++) {
+    // Check temperatures: bit i = left M(i+1) or right M(i+7)
+    for (int i = 0; i < 2 * ARM_MOTOR_COUNT; i++) {
+        if (!motors[i]) continue;
         float temp = motors[i]->last_result().values.motor_temperature;
         
         // Set warning bit for this motor if >60°C
         if (temp > 60.0) {
-            fault_code |= (1 << i);  // Set bit i for motor i+1
+            fault_code |= (1 << localIndex(i));
         }
         
         // Check for critical temperature >70°C
@@ -908,6 +1016,7 @@ void checkMotorTemperature() {
   lastTempCheckTime = millis();
   
   for (int i = 0; i < 14; i++) {
+    if (!motors[i]) continue;
     float temp = motors[i]->last_result().values.motor_temperature;
     if (temp > 60.0) {
       Serial.print(F("[TEMP WARNING] Motor ")); Serial.print(i + 1);
@@ -917,7 +1026,7 @@ void checkMotorTemperature() {
       if (temp > 70.0) {
         Serial.println(F("[EMERGENCY] Temperature critical! Stopping all motors"));
         for (int j = 0; j < 14; j++) {
-          motors[j]->SetStop();
+          if (motors[j]) motors[j]->SetStop();
         }
         displayStatus("TEMP ERROR!");
         while(1) delay(1000);

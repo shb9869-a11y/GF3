@@ -2,44 +2,45 @@
 
 ## Overview
 This GUI replaces XBee wireless control with USB serial control.
-It sends differential-axis commands for shoulder (M2/M3) and elbow (M4/M5), plus single-axis commands for M1 and M6.
+**Dual arm (branch `261210_shb`)**: Moteus ID follows robot-hospital (`robots.yaml`): left arm 1-6 on CAN bus 1, right arm 7-12 on CAN bus 2.
+
+| Arm   | CAN bus | Moteus ID | Firmware / GUI name |
+|-------|---------|-----------|---------------------|
+| Left  | Bus 1 (CS=10) | 1-6 | M1-M6  |
+| Right | Bus 2 (CS=9)  | 7-12 | M7-M12 |
+
+Per arm: Z (M1/M7), Shoulder X/Y differential (M2-M3 / M8-M9), Elbow X/Y differential (M4-M5 / M10-M11), Wrist (M6/M12).
+To test one arm only, set `ENABLE_LEFT_ARM` / `ENABLE_RIGHT_ARM` in `src/config.h`.
+Right-arm motor signs/limits are copied from the left arm: check `r_shoulder_config`, `r_elbow_config`, `m7_config`, `m12_config` in `src/motor_control.cpp` on the real robot.
 
 ## Features
-- Shoulder control (M1 + M2/M3 differential X/Y axis)
-- Elbow control (M4/M5 differential X/Y axis)
-- Wrist control (M6)
-- Position and velocity sliders for each joint group
-- Axis-level engage toggles (M1, Shoulder X/Y, Elbow X/Y, M6)
-- Master engage toggle (all axes on/off)
-- Real-time plots with different colors per motor:
-  - Position
-  - Temperature (motor + FET)
-  - Torque
-- Detailed motor debug panel with mode and fault code per motor
-- Threshold-based warning colors for temperature and torque
-- Fault code reference table (codes currently observed in stream)
-- Fault code mapping expanded to moteus documented ranges (including limit codes 96-105)
+- Left and right arm panels side by side (sliders + Pos/Temp/Torque mini graphs per motor)
+- Axis engage toggles, per-arm engage, master engage
+- Center Pose (both), Copy L -> R, Copy R -> L
+- Timeline editor stores both arms in every keyframe
+- Camera tracker can drive L, R or both (LR)
+- Fault/temperature/torque panel for M1-M12
 
 ## Firmware USB Commands
-- `USBCTRL <m1_pos_rev> <m1_vel> <sh_x_rev> <sh_y_rev> <sh_vel> <el_x_rev> <el_y_rev> <el_vel> <m6_pos_rev> <m6_vel>`
-- `USBSTREAM <0|1>`
-- `USBENABLE`
-- `USBDISABLE`
-- `USBSTOP`
-- `USBPING`
-- `USBHELP`
-- `USBENGAGE <mask 0..63>` (bit0..5 = M1,M2,M3,M4,M5,M6)
+- `USBCTRL <10 left>` - left arm only (old single-arm GUI still works)
+- `USBCTRL <10 left> <10 right>` - both arms, 20 values (new GUI sends this)
+- `USBCTRLR <10 right>` - right arm only
+  - 10 values = `z_pos_rev z_vel sh_x_rev sh_y_rev sh_vel el_x_rev el_y_rev el_vel w_pos_rev w_vel`
+- `USBENGAGE <mask 0..4095>` (bit0-5 = M1-M6, bit6-11 = M7-M12)
 - `USBENGAGEALL <0|1>`
+- `USBSTREAM <0|1>`, `USBENABLE`, `USBDISABLE`, `USBSTOP`, `USBPING`, `USBHELP`
+- Serial diagnostics (`home`, `rezero`, `scan`, `pid`, `stop`) cover both buses.
 
 ## Telemetry Line Format
-Firmware streams one line every 100 ms:
+Firmware streams one line every 200 ms:
 
 `USBSTAT key=value key=value ...`
 
-Includes:
-- control active flag
-- shoulder/elbow axis current and target values
-- per-motor position, velocity, motor temperature, FET temperature, torque, mode, fault
+Includes `bus1`/`bus2` status, left axes (`sh_x`, `el_x` ...), right axes (`rsh_x`, `rel_x` ...),
+and per-motor `m1_*` ... `m12_*` (pos, vel, temp, fet_temp, torque, mode, fault, engaged).
+
+## XBee packet (for later)
+23 data bytes: `data[0..9]` = left arm, `data[10..19]` = right arm (same layout, offset 10), `data[20..22]` = neck/reserved.
 
 Warning thresholds used by GUI:
 - Temperature warning: >=60 C

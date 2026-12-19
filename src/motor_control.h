@@ -9,6 +9,12 @@ extern Moteus* motors[14];
 extern Moteus::PositionMode::Command position_cmd[14];
 extern Moteus::PositionMode::Format position_fmt;
 
+// Bus helpers (defined in main.cpp)
+// firmware index 0-5 -> Bus 1 (left arm), 6-11 -> Bus 2 (right arm)
+ACAN2517FD& busForMotor(int idx);
+bool busOkForMotor(int idx);
+void pollAllBuses();
+
 // Motor control arrays (from xbee.cpp)
 extern float motorTargets[14];
 extern float motorVelocities[14];
@@ -84,6 +90,10 @@ struct SingleMotorConfig {
     // 캐시 변수 포인터 (디스플레이용)
     float* cache_abs;           // 절대 위치 캐시
     float* cache_current;       // 상대 위치 캐시
+
+    // true 면 컨트롤(USB/XBee) 각도의 방향을 뒤집는다. 모터 설정(sign)은 건드리지 않음.
+    // 지정하지 않으면 false (기존 동작 그대로)
+    bool invert_direction;
 };
 
 //——————————————————————————————————————————————————————————————————————————————
@@ -110,12 +120,23 @@ extern float cachedM1Abs, cachedM1Current;
 extern float cachedM6Abs, cachedM6Current;
 extern float cachedM2M3_AxisX, cachedM2M3_AxisY, cachedM2M3_AxisX_Target, cachedM2M3_AxisY_Target;
 extern float cachedM4M5_Axis1, cachedM4M5_Axis2, cachedM4M5_Axis1_Target, cachedM4M5_Axis2_Target;
+// Right arm caches (M7-M12)
+extern float cachedM7Abs, cachedM7Current;
+extern float cachedM12Abs, cachedM12Current;
+extern float cachedM8M9_AxisX, cachedM8M9_AxisY, cachedM8M9_AxisX_Target, cachedM8M9_AxisY_Target;
+extern float cachedM10M11_Axis1, cachedM10M11_Axis2, cachedM10M11_Axis1_Target, cachedM10M11_Axis2_Target;
 
-// Motor configuration instances
+// Motor configuration instances - Left Arm (M1-M6)
 extern SingleMotorConfig m1_config;
 extern SingleMotorConfig m6_config;
 extern DifferentialJointConfig shoulder_config;
 extern DifferentialJointConfig elbow_config;
+
+// Motor configuration instances - Right Arm (M7-M12)
+extern SingleMotorConfig m7_config;
+extern SingleMotorConfig m12_config;
+extern DifferentialJointConfig r_shoulder_config;
+extern DifferentialJointConfig r_elbow_config;
 
 //——————————————————————————————————————————————————————————————————————————————
 //  Function Declarations
@@ -123,6 +144,8 @@ extern DifferentialJointConfig elbow_config;
 
 // Real-time motor control functions (used by XBee)
 bool controlSingleMotor(SingleMotorConfig& config, ACAN2517FD& can_bus, bool log_this_cycle);
+// 단일 모터의 컨트롤 방향 (-1 = invert_direction). 표시·텔레메트리를 컨트롤 방향으로 맞출 때 사용
+float controlDirectionForMotor(int motor_idx);
 bool controlDifferentialJoint(const DifferentialJointConfig& config, ACAN2517FD& can_bus, bool log_this_cycle);
 
 // Fault management

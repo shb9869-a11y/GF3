@@ -1,13 +1,16 @@
 #include "display.h"
 #include "config.h"
 #include "xbee.h"
+#include "motor_control.h"
 #include <ACAN2517FD.h>
 #include <Moteus.h>
 
 // Forward declare motor objects from main.cpp
 extern Moteus* motors[14];
 extern bool bus1_ok;
+extern bool bus2_ok;
 extern ACAN2517FD can_bus1;
+extern ACAN2517FD can_bus2;
 extern Moteus::PositionMode::Format position_fmt;
 
 // XBee control state from xbee.cpp
@@ -84,13 +87,31 @@ void initDisplay() {
   Serial.println(F("OLED display initialized successfully"));
 }
 
-void updateDisplay() {
-  // Check if display was initialized successfully
-  static bool displayInitialized = true;
-  if (!displayInitialized) {
-    return;
+// Draw one OLED row: label, left-arm angle, right-arm angle.
+// A trailing '!' marks a moteus fault on that motor.
+static void drawAngleRow(int y, const char* label, float left_rev, int left_idx,
+                         float right_rev, int right_idx) {
+  display.setCursor(0, y);
+  display.print(label);
+  const float revs[2] = {left_rev, right_rev};
+  const int idxs[2] = {left_idx, right_idx};
+  const int xs[2] = {30, 80};
+  for (int k = 0; k < 2; k++) {
+    display.setCursor(xs[k], y);
+    if (!busOkForMotor(idxs[k]) || !isfinite(revs[k])) {
+      display.print(F("  --"));
+      continue;
+    }
+    float deg = revs[k] * 360.0f;
+    if (deg >= 0) display.print(F(" "));
+    display.print(deg, 0);
+    display.print((char)247);
+    int fault = static_cast<int>(motors[idxs[k]]->last_result().values.fault);
+    if (fault != 0) display.print(F("!"));
   }
-  
+}
+
+void updateDisplay() {
   static unsigned long lastUpdateTime = 0;
   unsigned long currentTime = millis();
   
@@ -99,13 +120,6 @@ void updateDisplay() {
     return;
   }
   lastUpdateTime = currentTime;
-  
-  // Debug: print occasionally to confirm display is updating
-  static unsigned long lastDisplayDebug = 0;
-  if (false && DEBUG_SERIAL && currentTime - lastDisplayDebug > 2000) {
-    Serial.println(F("[Display] Updating..."));
-    lastDisplayDebug = currentTime;
-  }
   
   // Auto-return to normal display after 3 seconds of debug display
   if (showDebugScreen && (currentTime - lastDebugTime > 3000)) {
@@ -136,194 +150,22 @@ void updateDisplay() {
     return;
   }
 
-  // Compute Left Arm angles from cached values
-  // These cached values are updated by queryMotorsForDisplay() and motor control functions
-  
-  // Shoulder Z from M1 (revolutions -> degrees)
-  float sh_z_deg = cachedM1Current * 360.0f;
-  bool sh_z_valid = isfinite(cachedM1Current);
-  
-  // Get M1 fault status
-  int m1_fault = 0;
-  if (motors[0] != nullptr) {
-    m1_fault = static_cast<int>(motors[0]->last_result().values.fault);
-  }
-
-  // Shoulder X/Y from M2/M3 differential (revolutions -> degrees)
-  float sh_x_deg = cachedM2M3_AxisX * 360.0f;
-  float sh_y_deg = cachedM2M3_AxisY * 360.0f;
-  bool sh_x_valid = isfinite(cachedM2M3_AxisX);
-  bool sh_y_valid = isfinite(cachedM2M3_AxisY);
-  
-  // Get M2, M3 fault status
-  int m2_fault = 0;
-  int m3_fault = 0;
-  if (motors[1] != nullptr && motors[2] != nullptr) {
-    m2_fault = static_cast<int>(motors[1]->last_result().values.fault);
-    m3_fault = static_cast<int>(motors[2]->last_result().values.fault);
-  }
-
-  // Elbow A1/A2 from M4/M5 differential (revolutions -> degrees)
-  float el_a1_deg = cachedM4M5_Axis1 * 360.0f;
-  float el_a2_deg = cachedM4M5_Axis2 * 360.0f;
-  bool el_a1_valid = isfinite(cachedM4M5_Axis1);
-  bool el_a2_valid = isfinite(cachedM4M5_Axis2);
-  
-  // Get M4, M5 fault status
-  int m4_fault = 0;
-  int m5_fault = 0;
-  if (motors[3] != nullptr && motors[4] != nullptr) {
-    m4_fault = static_cast<int>(motors[3]->last_result().values.fault);
-    m5_fault = static_cast<int>(motors[4]->last_result().values.fault);
-  }
-
-  // Wrist X from M6 (revolutions -> degrees)
-  float wrist_x_deg = cachedM6Current * 360.0f;
-  bool wrist_x_valid = isfinite(cachedM6Current);
-  
-  // Get M6 fault status
-  int m6_fault = 0;
-  if (motors[5] != nullptr) {
-    m6_fault = static_cast<int>(motors[5]->last_result().values.fault);
-  }
-  
-  // Debug print to serial - DISABLED (motor not connected)
-  /*
-  static unsigned long lastDebugPrint = 0;
-  if (currentTime - lastDebugPrint > 1000) {
-    Serial.print(F("[Display] M1_abs="));
-    Serial.print(m1_abs, 4);
-    Serial.print(F(" M1_cur="));
-    Serial.print(m1_current, 4);
-    Serial.print(F(" A1="));
-    Serial.print(axis1_deg, 1);
-    Serial.print(F("deg A2="));
-    Serial.print(axis2_deg, 1);
-    Serial.println(F("deg"));
-    lastDebugPrint = currentTime;
-  }
-  */
-  
-  // Header
+  // Header: column titles for left / right arm (degrees)
   display.setCursor(0, 0);
-  display.setTextSize(1);
-  display.print(F("Left Arm Angles"));
+  display.print(F("deg"));
+  display.setCursor(30, 0);
+  display.print(bus1_ok ? F(" LEFT") : F(" L-X"));
+  display.setCursor(80, 0);
+  display.print(bus2_ok ? F(" RIGHT") : F(" R-X"));
   display.drawLine(0, 9, 127, 9, SSD1306_WHITE);
 
-  // Simple heartbeat to confirm display is updating
-  // (Disabled to avoid overlapping the header text)
-  // static uint32_t frame_counter = 0;
-  // frame_counter++;
-  // display.setCursor(96, 0);
-  // display.print(frame_counter % 1000);
-  
-  // Shoulder Z (Line 1)
-  display.setCursor(0, 12);
-  display.print(F("S Z:"));
-  if (sh_z_valid) {
-    if (sh_z_deg >= 0) display.print(F(" "));
-    display.print(sh_z_deg, 0);
-    display.print((char)247);
-    display.print(F(" ["));
-    display.print(cachedM1Current, 2);
-    display.print(F("r]"));
-    if (m1_fault != 0) {
-      display.print(F(" F"));
-      display.print(m1_fault);
-    }
-  } else {
-    display.print(F(" --"));
-  }
-
-  // Shoulder X (Line 2)
-  display.setCursor(0, 21);
-  display.print(F("S X:"));
-  if (sh_x_valid) {
-    if (sh_x_deg >= 0) display.print(F(" "));
-    display.print(sh_x_deg, 0);
-    display.print((char)247);
-    display.print(F(" ["));
-    display.print(cachedM2M3_AxisX, 2);
-    display.print(F("r]"));
-    if (m2_fault != 0) {
-      display.print(F(" F"));
-      display.print(m2_fault);
-    }
-  } else {
-    display.print(F(" --"));
-  }
-  
-  // Shoulder Y (Line 3)
-  display.setCursor(0, 30);
-  display.print(F("S Y:"));
-  if (sh_y_valid) {
-    if (sh_y_deg >= 0) display.print(F(" "));
-    display.print(sh_y_deg, 0);
-    display.print((char)247);
-    display.print(F(" ["));
-    display.print(cachedM2M3_AxisY, 2);
-    display.print(F("r]"));
-    if (m3_fault != 0) {
-      display.print(F(" F"));
-      display.print(m3_fault);
-    }
-  } else {
-    display.print(F(" --"));
-  }
-  
-  // Elbow A1 (Line 4) - M4 외부인코더 (차축)
-  display.setCursor(0, 39);
-  display.print(F("A1:"));
-  if (el_a1_valid) {
-    if (el_a1_deg >= 0) display.print(F(" "));
-    display.print(el_a1_deg, 0);
-    display.print((char)247);
-    display.print(F(" ["));
-    display.print(cachedM4M5_Axis1, 2);
-    display.print(F("r]"));
-    if (m4_fault != 0) {
-      display.print(F(" F"));
-      display.print(m4_fault);
-    }
-  } else {
-    display.print(F(" --"));
-  }
-  
-  // Elbow A2 (Line 5) - M5 외부인코더 (합축)
-  display.setCursor(0, 48);
-  display.print(F("A2:"));
-  if (el_a2_valid) {
-    if (el_a2_deg >= 0) display.print(F(" "));
-    display.print(el_a2_deg, 0);
-    display.print((char)247);
-    display.print(F(" ["));
-    display.print(cachedM4M5_Axis2, 2);
-    display.print(F("r]"));
-    if (m5_fault != 0) {
-      display.print(F(" F"));
-      display.print(m5_fault);
-    }
-  } else {
-    display.print(F(" --"));
-  }
-  
-  // Wrist X (Line 6)
-  display.setCursor(0, 57);
-  display.print(F("W X:"));
-  if (wrist_x_valid) {
-    if (wrist_x_deg >= 0) display.print(F(" "));
-    display.print(wrist_x_deg, 0);
-    display.print((char)247);
-    display.print(F(" ["));
-    display.print(cachedM6Current, 2);
-    display.print(F("r]"));
-    if (m6_fault != 0) {
-      display.print(F(" F"));
-      display.print(m6_fault);
-    }
-  } else {
-    display.print(F(" --"));
-  }
+  const int R0 = RIGHT_ARM_BASE;
+  drawAngleRow(12, "S Z", cachedM1Current,  0, cachedM7Current,     R0 + 0);
+  drawAngleRow(21, "S X", cachedM2M3_AxisX, 1, cachedM8M9_AxisX,    R0 + 1);
+  drawAngleRow(30, "S Y", cachedM2M3_AxisY, 2, cachedM8M9_AxisY,    R0 + 2);
+  drawAngleRow(39, "E1",  cachedM4M5_Axis1, 3, cachedM10M11_Axis1,  R0 + 3);
+  drawAngleRow(48, "E2",  cachedM4M5_Axis2, 4, cachedM10M11_Axis2,  R0 + 4);
+  drawAngleRow(57, "W X", cachedM6Current,  5, cachedM12Current,    R0 + 5);
   
   display.display();
 }
@@ -411,185 +253,175 @@ void scanI2C() {
   }
 }
 
+// Per-arm cache pointers used by queryMotorsForDisplay()
+struct ArmDisplayCache {
+  const char* tag;
+  int base;                // firmware index of the arm's first motor (0 or 6)
+  bool* bus_ok;
+  ACAN2517FD* bus;
+  float* z_abs; float* z_cur; float* z_temp;      // Shoulder Z  (M1 / M7)
+  float* sh_x;  float* sh_y;                      // Shoulder X/Y (M2M3 / M8M9)
+  float* el_a1; float* el_a2;                     // Elbow A1/A2 (M4M5 / M10M11)
+  float* w_abs; float* w_cur; float* w_temp;      // Wrist X     (M6 / M12)
+};
+
+static ArmDisplayCache kArmCaches[2] = {
+  {"L", 0, &bus1_ok, &can_bus1,
+   &cachedM1Abs, &cachedM1Current, &cachedM1Temp,
+   &cachedM2M3_AxisX, &cachedM2M3_AxisY,
+   &cachedM4M5_Axis1, &cachedM4M5_Axis2,
+   &cachedM6Abs, &cachedM6Current, &cachedM6Temp},
+  {"R", RIGHT_ARM_BASE, &bus2_ok, &can_bus2,
+   &cachedM7Abs, &cachedM7Current, &cachedM7Temp,
+   &cachedM8M9_AxisX, &cachedM8M9_AxisY,
+   &cachedM10M11_Axis1, &cachedM10M11_Axis2,
+   &cachedM12Abs, &cachedM12Current, &cachedM12Temp},
+};
+
+static Moteus::Query::Format displayQueryFormat() {
+  Moteus::Query::Format query_fmt;
+  query_fmt.mode = Moteus::kInt8;
+  query_fmt.position = Moteus::kFloat;
+  query_fmt.abs_position = Moteus::kFloat;  // External encoder
+  query_fmt.motor_temperature = Moteus::kInt8;
+  return query_fmt;
+}
+
+static bool armReady(const ArmDisplayCache& a) {
+  return *a.bus_ok && motors[a.base] != nullptr;
+}
+
+// Single-axis joints (Shoulder Z, Wrist X): query both arms, then poll once.
+static void querySingleAxisBothArms(int local_idx, bool is_wrist) {
+  Moteus::Query::Format query_fmt = displayQueryFormat();
+  for (auto& a : kArmCaches) {
+    if (armReady(a)) motors[a.base + local_idx]->SetQuery(&query_fmt);
+  }
+  for (int r = 0; r < 3; r++) {
+    pollAllBuses();
+    delay(2);
+  }
+  for (auto& a : kArmCaches) {
+    if (!armReady(a)) continue;
+    const auto& result = motors[a.base + local_idx]->last_result().values;
+    float abs_v = isfinite(result.abs_position) ? result.abs_position : result.position;
+    const float dir = controlDirectionForMotor(a.base + local_idx);  // 컨트롤 방향으로 표시
+    // 0.5를 0점으로. No wrap-around needed (±90° range, mechanical stops)
+    if (is_wrist) {
+      *a.w_abs = abs_v; *a.w_temp = result.motor_temperature; *a.w_cur = dir * (abs_v - 0.5f);
+    } else {
+      *a.z_abs = abs_v; *a.z_temp = result.motor_temperature; *a.z_cur = dir * (abs_v - 0.5f);
+    }
+  }
+}
+
+// Elbow pair: read last_result() directly - abs_position is always included via
+// options_.query_format. Do NOT send separate SetQuery here unless needed, since it
+// interferes with SetPosition control timing.
+static void updateElbowCache(ArmDisplayCache& a, unsigned long& last_forced_query,
+                             uint8_t& a1_nan_count, uint8_t& a2_nan_count) {
+  if (!armReady(a)) return;
+  Moteus* m_a1 = motors[a.base + 3];
+  Moteus* m_a2 = motors[a.base + 4];
+  auto a1_vals = m_a1->last_result().values;
+  auto a2_vals = m_a2->last_result().values;
+
+  // When control is idle, SetPosition() traffic stops and abs_position can remain NaN.
+  // Refresh encoder data with a low-rate explicit query in that case.
+  bool needForcedQuery = (!xbeeControlActive) || !isfinite(a1_vals.abs_position) || !isfinite(a2_vals.abs_position);
+  if (needForcedQuery && (millis() - last_forced_query > 250)) {
+    Moteus::Query::Format query_fmt = displayQueryFormat();
+    m_a1->SetQuery(&query_fmt);
+    m_a2->SetQuery(&query_fmt);
+    a.bus->poll();
+    delay(2);
+    a1_vals = m_a1->last_result().values;
+    a2_vals = m_a2->last_result().values;
+    last_forced_query = millis();
+  }
+
+  if (!isfinite(a1_vals.abs_position)) {
+    if (++a1_nan_count >= 5) {
+      Serial.print(F("[WARN] M")); Serial.print(a.base + 4);
+      Serial.println(F(" abs_position NaN - no encoder data!"));
+      a1_nan_count = 0;
+    }
+  } else { a1_nan_count = 0; }
+
+  if (!isfinite(a2_vals.abs_position)) {
+    if (++a2_nan_count >= 5) {
+      Serial.print(F("[WARN] M")); Serial.print(a.base + 5);
+      Serial.println(F(" abs_position NaN - no encoder data!"));
+      a2_nan_count = 0;
+    }
+  } else { a2_nan_count = 0; }
+
+  // A1 = 차축 외부인코더, A2 = 합축 외부인코더
+  *a.el_a1 = isfinite(a1_vals.abs_position) ? a1_vals.abs_position - 0.5f : *a.el_a1;
+  *a.el_a2 = isfinite(a2_vals.abs_position) ? a2_vals.abs_position - 0.5f : *a.el_a2;
+}
+
+// Shoulder differential pair: query both arms, then poll once.
+static void queryShoulderBothArms() {
+  Moteus::Query::Format query_fmt = displayQueryFormat();
+  for (auto& a : kArmCaches) {
+    if (!armReady(a)) continue;
+    motors[a.base + 1]->SetQuery(&query_fmt);
+    motors[a.base + 2]->SetQuery(&query_fmt);
+  }
+  pollAllBuses();
+  delay(5);
+  for (auto& a : kArmCaches) {
+    if (!armReady(a)) continue;
+    auto s1 = motors[a.base + 1]->last_result().values;
+    auto s2 = motors[a.base + 2]->last_result().values;
+    float p1 = isfinite(s1.abs_position) ? s1.abs_position : s1.position;
+    float p2 = isfinite(s2.abs_position) ? s2.abs_position : s2.position;
+
+    // Apply zero offset: 0.5 as fixed zero, then normalize to -0.5 ~ +0.5
+    p1 -= 0.5f;
+    p2 -= 0.5f;
+    if (p1 > 0.5f) p1 -= 1.0f; else if (p1 < -0.5f) p1 += 1.0f;
+    if (p2 > 0.5f) p2 -= 1.0f; else if (p2 < -0.5f) p2 += 1.0f;
+
+    // Differential kinematics: AxisX, AxisY
+    *a.sh_x = (p1 + p2) / 2.0f;
+    *a.sh_y = (p1 - p2) / 2.0f;
+  }
+}
+
 // Query motors and cache values for display (called from main loop)
 void queryMotorsForDisplay() {
-  // Query M1 for display update
-  static unsigned long lastM1Query = 0;
-  if (millis() - lastM1Query > 50) {  // Query at 20Hz
-    if (bus1_ok && motors[0]) {
-      // Query M1 using simplified query format (just mode and abs_position)
-      Moteus::Query::Format query_fmt;
-      query_fmt.mode = Moteus::kInt8;
-      query_fmt.position = Moteus::kFloat;
-      query_fmt.abs_position = Moteus::kFloat;  // External encoder
-      query_fmt.motor_temperature = Moteus::kInt8;
-      
-      motors[0]->SetQuery(&query_fmt);
-      for (int r = 0; r < 3; r++) {
-        can_bus1.poll();
-        delay(2);
-      }
-      
-      // Cache M1 values
-      const auto& result = motors[0]->last_result().values;
-      cachedM1Abs = isfinite(result.abs_position) ? result.abs_position : result.position;
-      cachedM1Temp = result.motor_temperature;
-      
-      // Calculate current position: 0.5를 0점으로
-      cachedM1Current = cachedM1Abs - 0.5;
-      // M1: No wrap-around needed (±90° range only, limited by mechanical stops)
-    }
-    lastM1Query = millis();
-  }
-  
-  // Query M4, M5 for differential joint display update (Bus 1)
-  // Read last_result() directly - abs_position is always included via options_.query_format.
-  // Do NOT send separate SetQuery here as it interferes with SetPosition control timing.
-  static unsigned long lastM4M5Query = 0;
-  if (millis() - lastM4M5Query > 100) {  // Update display cache at 10Hz
-    if (bus1_ok && motors[3] && motors[4]) {
-      auto m4_vals = motors[3]->last_result().values;
-      auto m5_vals = motors[4]->last_result().values;
-
-      // When XBee control is idle, SetPosition() traffic stops and abs_position can remain NaN.
-      // Refresh encoder data with a low-rate explicit query in that case.
-      static unsigned long lastM4M5ForcedQuery = 0;
-      bool needForcedQuery = (!xbeeControlActive) || !isfinite(m4_vals.abs_position) || !isfinite(m5_vals.abs_position);
-      if (needForcedQuery && (millis() - lastM4M5ForcedQuery > 250)) {
-        Moteus::Query::Format query_fmt;
-        query_fmt.mode = Moteus::kInt8;
-        query_fmt.position = Moteus::kFloat;
-        query_fmt.abs_position = Moteus::kFloat;
-        query_fmt.motor_temperature = Moteus::kInt8;
-
-        motors[3]->SetQuery(&query_fmt);
-        motors[4]->SetQuery(&query_fmt);
-        can_bus1.poll();
-        delay(2);
-
-        m4_vals = motors[3]->last_result().values;
-        m5_vals = motors[4]->last_result().values;
-        lastM4M5ForcedQuery = millis();
-      }
-
-      static uint8_t m4_nan_count = 0;
-      static uint8_t m5_nan_count = 0;
-
-      if (!isfinite(m4_vals.abs_position)) {
-        m4_nan_count++;
-        if (m4_nan_count >= 5) {
-          Serial.println(F("[WARN] M4 abs_position NaN - no encoder data!"));
-          m4_nan_count = 0;
-        }
-      } else { m4_nan_count = 0; }
-
-      if (!isfinite(m5_vals.abs_position)) {
-        m5_nan_count++;
-        if (m5_nan_count >= 5) {
-          Serial.println(F("[WARN] M5 abs_position NaN - no encoder data!"));
-          m5_nan_count = 0;
-        }
-      } else { m5_nan_count = 0; }
-
-      float m4_pos = isfinite(m4_vals.abs_position) ? m4_vals.abs_position - 0.5f : cachedM4M5_Axis1;
-      float m5_pos = isfinite(m5_vals.abs_position) ? m5_vals.abs_position - 0.5f : cachedM4M5_Axis2;
-
-      // A1 = M4 외부인코더 (차축), A2 = M5 외부인코더 (합축)
-      cachedM4M5_Axis1 = m4_pos;
-      cachedM4M5_Axis2 = m5_pos;
-
-      // Debug print every 2 seconds
-      static unsigned long lastM4M5Debug = 0;
-      if (false && millis() - lastM4M5Debug > 2000) {
-        lastM4M5Debug = millis();
-        Serial.print(F("[Display] M4(A1)="));
-        Serial.print(m4_pos, 4);
-        Serial.print(F(" M5(A2)="));
-        Serial.print(m5_pos, 4);
-        Serial.print(F(" | M4 raw: abs="));
-        Serial.print(m4_vals.abs_position, 4);
-        Serial.print(F(" | M5 raw: abs="));
-        Serial.println(m5_vals.abs_position, 4);
-      }
-    }
-    lastM4M5Query = millis();
-  }
-  
-  // Query M2, M3 for shoulder differential display update (Bus 1)
-  static unsigned long lastM2M3Query = 0;
-  if (millis() - lastM2M3Query > 50) {  // Query at 20Hz
-    if (bus1_ok && motors[1] && motors[2]) {
-      Moteus::Query::Format query_fmt;
-      query_fmt.mode = Moteus::kInt8;
-      query_fmt.position = Moteus::kFloat;
-      query_fmt.abs_position = Moteus::kFloat;
-      query_fmt.motor_temperature = Moteus::kInt8;
-
-      motors[1]->SetQuery(&query_fmt);
-      motors[2]->SetQuery(&query_fmt);
-      can_bus1.poll();
-      delay(5);
-
-      auto m2_vals = motors[1]->last_result().values;
-      auto m3_vals = motors[2]->last_result().values;
-      float m2_pos = isfinite(m2_vals.abs_position) ? m2_vals.abs_position : m2_vals.position;
-      float m3_pos = isfinite(m3_vals.abs_position) ? m3_vals.abs_position : m3_vals.position;
-
-      // Apply zero offset: 0.5 as fixed zero
-      m2_pos -= 0.5f;
-      m3_pos -= 0.5f;
-
-      // Normalize to -0.5 ~ +0.5 range after offset
-      if (m2_pos > 0.5f) m2_pos -= 1.0f; else if (m2_pos < -0.5f) m2_pos += 1.0f;
-      if (m3_pos > 0.5f) m3_pos -= 1.0f; else if (m3_pos < -0.5f) m3_pos += 1.0f;
-
-      // Differential kinematics: AxisX, AxisY
-      cachedM2M3_AxisX = (m2_pos + m3_pos) / 2.0f;
-      cachedM2M3_AxisY = (m2_pos - m3_pos) / 2.0f;
-
-      // Optional debug every 2s
-      static unsigned long lastM2M3Debug = 0;
-      if (false && millis() - lastM2M3Debug > 2000) {
-        Serial.print(F("[Display] M2M3 Diff: M2="));
-        Serial.print(m2_pos, 4);
-        Serial.print(F(" M3="));
-        Serial.print(m3_pos, 4);
-        Serial.print(F(" AX="));
-        Serial.print(cachedM2M3_AxisX, 4);
-        Serial.print(F(" AY="));
-        Serial.println(cachedM2M3_AxisY, 4);
-        lastM2M3Debug = millis();
-      }
-    }
-    lastM2M3Query = millis();
+  // Shoulder Z (M1 / M7) at 20Hz
+  static unsigned long lastZQuery = 0;
+  if (millis() - lastZQuery > 50) {
+    querySingleAxisBothArms(0, false);
+    lastZQuery = millis();
   }
 
-  // Query M6 for display update (Bus 1)
-  static unsigned long lastM6Query = 0;
-  if (millis() - lastM6Query > 50) {  // Query at 20Hz
-    if (bus1_ok && motors[5]) {
-      // Query M6 using simplified query format (just mode and abs_position)
-      Moteus::Query::Format query_fmt;
-      query_fmt.mode = Moteus::kInt8;
-      query_fmt.position = Moteus::kFloat;
-      query_fmt.abs_position = Moteus::kFloat;  // External encoder
-      query_fmt.motor_temperature = Moteus::kInt8;
-      
-      motors[5]->SetQuery(&query_fmt);
-      for (int r = 0; r < 3; r++) {
-        can_bus1.poll();
-        delay(2);
-      }
-      
-      // Cache M6 values
-      const auto& result = motors[5]->last_result().values;
-      cachedM6Abs = isfinite(result.abs_position) ? result.abs_position : result.position;
-      cachedM6Temp = result.motor_temperature;
-      
-      // Calculate current position: 0.5를 0점으로
-      cachedM6Current = cachedM6Abs - 0.5;
-      // M6: No wrap-around needed (±90° range only, limited by mechanical stops)
+  // Elbow (M4M5 / M10M11) display cache at 10Hz
+  static unsigned long lastElbowQuery = 0;
+  if (millis() - lastElbowQuery > 100) {
+    static unsigned long lastForced[2] = {0, 0};
+    static uint8_t nanA1[2] = {0, 0};
+    static uint8_t nanA2[2] = {0, 0};
+    for (int i = 0; i < 2; i++) {
+      updateElbowCache(kArmCaches[i], lastForced[i], nanA1[i], nanA2[i]);
     }
-    lastM6Query = millis();
+    lastElbowQuery = millis();
+  }
+
+  // Shoulder X/Y (M2M3 / M8M9) at 20Hz
+  static unsigned long lastShoulderQuery = 0;
+  if (millis() - lastShoulderQuery > 50) {
+    queryShoulderBothArms();
+    lastShoulderQuery = millis();
+  }
+
+  // Wrist X (M6 / M12) at 20Hz
+  static unsigned long lastWristQuery = 0;
+  if (millis() - lastWristQuery > 50) {
+    querySingleAxisBothArms(5, true);
+    lastWristQuery = millis();
   }
 }
