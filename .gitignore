@@ -6,3 +6,9 @@
 
 __pycache__/
 *.pyc
+
+# GF3 Lab environments and logs
+lab/.venv/
+lab/BodyTracker3D/.venv/
+lab/BodyTracker3D/server_from_gf3.log
+lab/robot-hospital/*.egg-info/

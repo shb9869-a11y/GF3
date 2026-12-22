@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Motion → 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1116; font-family: system-ui, "Malgun Gothic", sans-serif; color: #e6e6e6; }
+  #hud { position: fixed; top: 12px; left: 12px; background: rgba(14,17,22,.75); padding: 10px 14px; border-radius: 8px; font-size: 13px; line-height: 1.6; }
+  #hud b { color: #7fd1ff; }
+  #cam { position: fixed; right: 12px; top: 12px; width: 320px; border-radius: 8px; border: 1px solid #2a3140; background: #000; }
+  #help { position: fixed; bottom: 12px; left: 12px; font-size: 12px; color: #8a93a3; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #d44; }
+  .dot.on { background: #3c6; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="hud">
+  <div><span id="dot" class="dot"></span><span id="conn">connecting to server…</span></div>
+  <div>tracking FPS <b id="fps">-</b> · people <b id="count">0</b></div>
+</div>
+<img id="cam" alt="">
+<div id="help">Drag: rotate · Wheel: zoom · Right-drag: pan · <b>F</b>: follow on/off · <b>C</b>: hide camera view</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// ---------- scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0e1116);
+scene.fog = new THREE.Fog(0x0e1116, 8, 22);
+
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.05, 100);
+camera.position.set(0, 1.6, 4.2);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1, 0);
+controls.enableDamping = true;
+
+scene.add(new THREE.HemisphereLight(0xbfd8ff, 0x20242c, 1.2));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(3, 6, 4);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 });
+scene.add(sun);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40),
+  new THREE.MeshStandardMaterial({ color: 0x1a1f28, roughness: 0.95 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+const grid = new THREE.GridHelper(40, 40, 0x3a4456, 0x262d3a);
+grid.position.y = 0.001;
+scene.add(grid);
+
+// ---------- avatar ----------
+const BONES = [
+  [11,12],[11,13],[13,15],[12,14],[14,16],           // arms
+  [11,23],[12,24],[23,24],                            // torso
+  [23,25],[25,27],[24,26],[26,28],                    // legs
+  [27,29],[29,31],[27,31],[28,30],[30,32],[28,32],    // feet
+  [15,19],[16,20],                                    // hands
+];
+const JOINTS = [11,12,13,14,15,16,19,20,23,24,25,26,27,28,29,30,31,32];
+const PALETTE = [0x4fc3ff, 0xff8c50, 0x78ff78, 0xff64dc];
+const UP = new THREE.Vector3(0, 1, 0);
+const REF_DEPTH = 2.5;   // standing this far (m) from the camera = origin
+
+const unitCyl = new THREE.CylinderGeometry(1, 1, 1, 12);
+const unitSph = new THREE.SphereGeometry(1, 16, 12);
+
+class Avatar {
+  constructor(id) {
+    const color = PALETTE[id % PALETTE.length];
+    this.mat = new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.1 });
+    this.jointMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
+    this.group = new THREE.Group();
+    scene.add(this.group);
+    const mk = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; this.group.add(m); return m; };
+    this.bones = BONES.map(() => mk(unitCyl, this.mat));
+    this.joints = JOINTS.map(() => mk(unitSph, this.jointMat));
+    this.head = mk(unitSph, this.mat);
+    this.head.scale.setScalar(0.11);
+    // torso faces
+    this.torsoGeo = new THREE.BufferGeometry();
+    this.torsoGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(12), 3));
+    this.torsoGeo.setIndex([0, 1, 2, 0, 2, 3]);
+    this.torso = mk(this.torsoGeo, new THREE.MeshStandardMaterial({ color, roughness: 0.6, side: THREE.DoubleSide, transparent: true, opacity: 0.85 }));
+    this.pts = Array.from({ length: 33 }, () => new THREE.Vector3());
+    this.floorOffset = null;
+    this.pos = new THREE.Vector3();
+    this.lastSeen = performance.now();
+  }
+
+  update(p) {
+    this.lastSeen = performance.now();
+    p.lm.forEach((l, i) => this.pts[i].set(l[0], l[1], l[2]));
+
+    // floor contact: follow down immediately, up (jumps) slowly
+    const footY = Math.min(...[27, 28, 29, 30, 31, 32].map(i => this.pts[i].y));
+    const target = -footY;
+    if (this.floorOffset === null || target > this.floorOffset) this.floorOffset = target;
+    else this.floorOffset += (target - this.floorOffset) * 0.03;
+
+    this.pos.set(p.root[0], this.floorOffset, REF_DEPTH - p.root[1]);
+    this.group.position.copy(this.pos);
+
+    const P = this.pts;
+    BONES.forEach(([a, b], k) => {
+      const m = this.bones[k], A = P[a], B = P[b];
+      const dir = new THREE.Vector3().subVectors(B, A);
+      const len = dir.length();
+      m.position.copy(A).addScaledVector(dir, 0.5);
+      m.quaternion.setFromUnitVectors(UP, dir.normalize());
+      const r = (a >= 23 && b <= 28 && a <= 26) ? 0.045 : (a >= 27 ? 0.025 : 0.035);
+      m.scale.set(r, len, r);
+      m.visible = p.lm[a][3] > 0.3 && p.lm[b][3] > 0.3;
+    });
+    JOINTS.forEach((j, k) => {
+      this.joints[k].position.copy(P[j]);
+      this.joints[k].scale.setScalar(j >= 29 ? 0.025 : 0.045);
+    });
+    // head: midpoint of both ears and the nose
+    this.head.position.copy(P[7]).add(P[8]).multiplyScalar(0.5).lerp(P[0], 0.35);
+    const pos = this.torsoGeo.attributes.position;
+    [11, 12, 24, 23].forEach((j, k) => pos.setXYZ(k, P[j].x, P[j].y, P[j].z));
+    pos.needsUpdate = true;
+    this.torsoGeo.computeVertexNormals();
+    this.torsoGeo.computeBoundingSphere();
+  }
+
+  dispose() {
+    scene.remove(this.group);
+    this.torsoGeo.dispose();
+    this.mat.dispose(); this.jointMat.dispose(); this.torso.material.dispose();
+  }
+}
+
+const avatars = new Map();
+let follow = true;
+
+// ---------- connection ----------
+const wsPort = new URLSearchParams(location.search).get("ws") || 8765;
+const $ = id => document.getElementById(id);
+function connect() {
+  const ws = new WebSocket(`ws://${location.hostname}:${wsPort}`);
+  ws.onopen = () => { $("dot").classList.add("on"); $("conn").textContent = "connected"; };
+  ws.onclose = () => { $("dot").classList.remove("on"); $("conn").textContent = "disconnected – retrying…"; setTimeout(connect, 1000); };
+  ws.onmessage = ev => {
+    const msg = JSON.parse(ev.data);
+    $("fps").textContent = msg.fps;
+    $("count").textContent = msg.people.length;
+    if (msg.frame) $("cam").src = "data:image/jpeg;base64," + msg.frame;
+    for (const p of msg.people) {
+      if (!avatars.has(p.id)) avatars.set(p.id, new Avatar(p.id));
+      avatars.get(p.id).update(p);
+    }
+  };
+}
+connect();
+
+addEventListener("keydown", e => {
+  if (e.key === "f" || e.key === "F") follow = !follow;
+  if (e.key === "c" || e.key === "C") $("cam").style.display = $("cam").style.display === "none" ? "" : "none";
+});
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// ---------- render loop ----------
+const tmp = new THREE.Vector3();
+renderer.setAnimationLoop(() => {
+  const now = performance.now();
+  for (const [id, av] of avatars) {
+    if (now - av.lastSeen > 1500) { av.dispose(); avatars.delete(id); }
+  }
+  if (follow && avatars.size) {
+    tmp.set(0, 0, 0);
+    avatars.forEach(av => tmp.add(av.pos));
+    tmp.divideScalar(avatars.size).y = 1;
+    const delta = tmp.sub(controls.target).multiplyScalar(0.05);
+    controls.target.add(delta);
+    camera.position.add(delta);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

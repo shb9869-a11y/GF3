@@ -1,0 +1,961 @@
+2026-12-18 15:14:19.256 [SESSION] start pid=24176 cwd=C:\Users\woozo\Documents\GitHub\GF3\Host
+2026-12-18 15:14:19.256 [SESSION] python=C:\Users\woozo\AppData\Local\Programs\Python\Python312\python.exe
+2026-12-18 15:15:04.426 [CONN] connected port=COM9 baud=115200
+2026-12-18 15:15:04.430 [TX] USBSTREAM 1
+2026-12-18 15:15:04.430 [TX] USBENABLE
+2026-12-18 15:15:04.430 [TX] USBENGAGE 4095
+2026-12-18 15:15:04.430 [RX_OTHER] OK USBSTREAM 1
+2026-12-18 15:15:04.430 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:04.446 [RX_OTHER] OK USBENGAGE 4095
+2026-12-18 15:15:04.717 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:04.717 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:04.717 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:04.717 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:05.313 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:05.313 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:05.313 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:05.323 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:05.472 [TX] USBENABLE
+2026-12-18 15:15:05.500 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:05.676 [TX] USBCTRL 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:05.884 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:05.896 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:05.900 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:05.900 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:06.472 [TX] USBENABLE
+2026-12-18 15:15:06.472 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:06.472 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:06.472 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:06.472 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:06.489 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x80 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:06.520 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x80 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:06.520 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:06.536 [RX_STAT] active=1 engage=4095 m2_pos=-0.0144 m3_pos=-0.1598 m2_vel=-0.0678 m3_vel=-0.0785 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:06.983 [TX] USBCTRL 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:06.999 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x106 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:07.029 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x108 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:07.031 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:07.031 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:07.031 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:07.031 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:07.495 [TX] USBENABLE
+2026-12-18 15:15:07.510 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x140 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:07.510 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:07.526 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x141 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:07.558 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:07.558 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:07.558 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:07.558 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:08.036 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x171 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:08.036 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x171 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:08.089 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:08.089 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:08.089 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:08.089 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:08.164 [TX] USBCTRL 0.00000 1.500 0.00000 0.02833 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:08.547 [TX] USBENABLE
+2026-12-18 15:15:08.579 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x200 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:08.579 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x200 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:08.579 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:08.595 [RX_STAT] active=1 engage=4095 m2_pos=-0.0382 m3_pos=-0.1177 m2_vel=+0.4820 m3_vel=+2.7478 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:08.611 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:08.611 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:08.611 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:08.627 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:09.088 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x226 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:09.088 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x226 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:09.151 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:09.153 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:09.153 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:09.153 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:09.437 [TX] USBCTRL 0.00000 1.500 0.00000 0.02833 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:09.566 [TX] USBENABLE
+2026-12-18 15:15:09.566 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:09.614 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x252 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:09.614 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x252 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:09.678 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:09.678 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:09.678 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:09.678 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:10.167 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:10.167 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:10.204 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:10.220 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:10.220 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:10.220 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:10.620 [TX] USBENABLE
+2026-12-18 15:15:10.620 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:10.683 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:10.683 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:10.699 [RX_STAT] active=1 engage=4095 m2_pos=-0.0737 m3_pos=-0.0200 m2_vel=+1.0926 m3_vel=+0.6230 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:10.731 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:10.731 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:10.747 [TX] USBCTRL 0.00000 1.500 0.00000 0.02833 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:10.747 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:10.747 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:11.211 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:11.227 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:11.275 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:11.275 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:11.275 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:11.275 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:11.641 [TX] USBENABLE
+2026-12-18 15:15:11.657 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:11.705 [TX] USBCTRL 0.00000 1.500 0.00000 -0.06806 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:11.765 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:11.765 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:11.803 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:11.803 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:11.803 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:11.803 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:12.287 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:12.289 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:12.338 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:12.338 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:12.343 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:12.343 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:12.663 [TX] USBENABLE
+2026-12-18 15:15:12.663 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:12.790 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:12.797 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:12.846 [RX_STAT] active=1 engage=4095 m2_pos=-0.0227 m3_pos=-0.0082 m2_vel=+0.2866 m3_vel=-1.2655 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1583 m8_fault=0 m9_fault=0
+2026-12-18 15:15:12.854 [TX] USBCTRL 0.00000 1.500 0.00000 -0.09667 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:12.854 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:12.854 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:12.854 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:12.870 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:13.300 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:13.300 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:13.396 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:13.406 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:13.406 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:13.406 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:13.731 [TX] USBENABLE
+2026-12-18 15:15:13.731 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:13.810 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:13.810 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:13.922 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:13.922 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:13.938 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:13.938 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:14.081 [TX] USBCTRL 0.00000 1.500 0.00000 -0.11361 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:14.321 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:14.321 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:14.448 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:14.464 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:14.464 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:14.464 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:14.750 [TX] USBENABLE
+2026-12-18 15:15:14.750 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:14.845 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:14.845 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:14.925 [RX_STAT] active=1 engage=4095 m2_pos=+0.0239 m3_pos=-0.0577 m2_vel=-0.3629 m3_vel=-0.4654 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:14.989 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:14.989 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:14.989 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:14.989 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:15.037 [TX] USBCTRL 0.00000 1.500 0.00000 -0.01139 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:15.373 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:15.373 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:15.518 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:15.518 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:15.528 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:15.528 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:15.771 [TX] USBENABLE
+2026-12-18 15:15:15.771 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:15.883 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:15.883 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:16.046 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:16.046 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:16.046 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:16.046 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:16.153 [TX] USBCTRL 0.00000 1.500 0.00000 0.05111 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:16.376 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:16.392 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:16.584 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:16.584 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:16.584 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:16.595 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:16.822 [TX] USBENABLE
+2026-12-18 15:15:16.844 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:16.886 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:16.886 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:16.966 [RX_STAT] active=1 engage=4095 m2_pos=-0.0211 m3_pos=-0.0149 m2_vel=+0.3749 m3_vel=+1.9223 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:17.125 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:17.125 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:17.125 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:17.125 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:17.333 [TX] USBCTRL 0.00000 1.500 0.00000 0.10222 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:17.397 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:17.397 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:17.653 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:17.653 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:17.656 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:17.656 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:17.876 [TX] USBENABLE
+2026-12-18 15:15:17.908 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:17.908 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:17.908 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:18.178 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:18.178 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:18.178 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:18.178 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:18.450 [TX] USBCTRL 0.00000 1.500 0.00000 0.09667 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:18.450 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:18.450 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:18.720 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:18.720 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:18.720 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:18.720 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:18.895 [TX] USBENABLE
+2026-12-18 15:15:18.911 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:18.974 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:18.974 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:19.112 [RX_STAT] active=1 engage=4095 m2_pos=-0.0523 m3_pos=+0.0491 m2_vel=+0.5797 m3_vel=-1.7045 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:19.231 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:19.246 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:19.246 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:19.246 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:19.342 [TX] USBCTRL 0.00000 1.500 0.00000 -0.07389 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:19.517 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:19.523 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:19.774 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:19.790 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:19.790 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:19.790 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:19.949 [TX] USBENABLE
+2026-12-18 15:15:19.956 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:20.045 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:20.045 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:20.301 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:20.317 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:20.319 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:20.319 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:20.364 [TX] USBCTRL 0.00000 1.500 0.00000 -0.14778 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:20.571 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:20.571 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:20.826 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:20.826 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:20.826 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:20.826 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:21.002 [TX] USBENABLE
+2026-12-18 15:15:21.014 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:21.070 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:21.072 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:21.236 [RX_STAT] active=1 engage=4095 m2_pos=+0.0401 m3_pos=-0.0360 m2_vel=-0.6724 m3_vel=-1.8967 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:21.369 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:21.369 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:21.369 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:21.369 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:21.448 [TX] USBCTRL 0.00000 1.500 0.00000 -0.07944 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:21.575 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:21.575 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:21.895 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:21.911 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:21.911 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:21.911 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:22.023 [TX] USBENABLE
+2026-12-18 15:15:22.023 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:22.071 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:22.079 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:22.119 [TX] USBCTRL 0.00000 1.500 0.00000 0.11361 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:22.422 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:22.438 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:22.438 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:22.438 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:22.598 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:22.598 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:22.965 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:22.965 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:22.965 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:22.965 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:23.078 [TX] USBENABLE
+2026-12-18 15:15:23.109 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:23.109 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:23.109 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:23.269 [TX] USBCTRL 0.00000 1.500 0.00000 0.16472 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:23.348 [RX_STAT] active=1 engage=4095 m2_pos=-0.0319 m3_pos=+0.0122 m2_vel=+0.2935 m3_vel=+2.7327 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:23.490 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:23.490 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:23.490 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:23.490 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:23.659 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:23.661 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:24.025 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:24.025 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:24.025 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:24.025 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:24.099 [TX] USBENABLE
+2026-12-18 15:15:24.099 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:24.179 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:24.179 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:24.546 [TX] USBCTRL 0.00000 1.500 0.00000 0.16472 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:24.546 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:24.559 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:24.561 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:24.562 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:24.712 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:24.714 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:25.072 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:25.072 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:25.072 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:25.072 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:25.152 [TX] USBENABLE
+2026-12-18 15:15:25.152 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:25.231 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:25.239 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:25.471 [TX] USBCTRL 0.00000 1.500 0.00000 0.04556 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:25.477 [RX_STAT] active=1 engage=4095 m2_pos=-0.0659 m3_pos=+0.1088 m2_vel=+0.8513 m3_vel=-0.2634 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:25.602 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:25.604 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:25.604 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:25.604 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:25.742 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:25.742 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:26.141 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:26.141 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:26.141 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:26.141 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:26.157 [TX] USBENABLE
+2026-12-18 15:15:26.189 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:26.252 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:26.252 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:26.268 [TX] USBCTRL 0.00000 1.500 0.00000 -0.08528 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:26.669 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:26.669 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:26.685 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:26.685 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:26.758 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:26.758 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:27.196 [TX] USBENABLE
+2026-12-18 15:15:27.196 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:27.212 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:27.212 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:27.212 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:27.212 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:27.267 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:27.267 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:27.388 [TX] USBCTRL 0.00000 1.500 0.00000 -0.11944 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:27.598 [RX_STAT] active=1 engage=4095 m2_pos=+0.0394 m3_pos=+0.0223 m2_vel=-0.5978 m3_vel=-2.4122 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:27.740 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:27.740 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:27.740 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:27.740 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:27.789 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:27.789 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:28.221 [TX] USBENABLE
+2026-12-18 15:15:28.221 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:28.268 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:28.268 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:28.268 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:28.268 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:28.300 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:28.300 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:28.668 [TX] USBCTRL 0.00000 1.500 0.00000 -0.11944 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:28.796 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:28.796 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:28.796 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:28.796 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:28.796 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:28.796 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:29.242 [TX] USBENABLE
+2026-12-18 15:15:29.258 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:29.306 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:29.306 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:29.338 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:29.338 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:29.338 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:29.338 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:29.705 [RX_STAT] active=1 engage=4095 m2_pos=+0.0637 m3_pos=-0.0796 m2_vel=-0.8240 m3_vel=-0.7364 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1584 m8_fault=0 m9_fault=0
+2026-12-18 15:15:29.800 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:29.800 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:29.848 [TX] USBCTRL 0.00000 1.500 0.00000 -0.14194 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:29.865 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:29.865 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:29.865 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:29.865 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:30.264 [TX] USBENABLE
+2026-12-18 15:15:30.264 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:30.313 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:30.313 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:30.392 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:30.392 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:30.392 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:30.392 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:30.678 [TX] USBCTRL 0.00000 1.500 0.00000 0.04556 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:30.854 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:30.854 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:30.918 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:30.918 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:30.918 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:30.934 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:31.318 [TX] USBENABLE
+2026-12-18 15:15:31.318 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:31.397 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:31.397 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:31.445 [TX] USBCTRL 0.00000 1.500 0.00000 0.20444 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:31.461 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:31.461 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:31.461 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:31.461 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:31.836 [RX_STAT] active=1 engage=4095 m2_pos=-0.0329 m3_pos=-0.0310 m2_vel=+0.5482 m3_vel=+4.2195 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:31.922 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:31.938 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:31.985 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:31.985 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:31.985 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:31.985 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:32.336 [TX] USBENABLE
+2026-12-18 15:15:32.354 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:32.454 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:32.454 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:32.524 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:32.524 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:32.524 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:32.524 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:32.656 [TX] USBCTRL 0.00000 1.500 0.00000 0.23306 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:32.994 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:32.994 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:33.055 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:33.055 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:33.055 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:33.055 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:33.359 [TX] USBENABLE
+2026-12-18 15:15:33.363 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:33.524 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:33.524 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:33.574 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:33.574 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:33.574 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:33.574 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:33.935 [TX] USBCTRL 0.00000 1.500 0.00000 0.23306 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:33.951 [RX_STAT] active=1 engage=4095 m2_pos=-0.0984 m3_pos=+0.1304 m2_vel=+1.6728 m3_vel=+1.1602 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:34.047 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:34.047 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:34.095 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:34.095 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:34.095 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:34.095 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:34.382 [TX] USBENABLE
+2026-12-18 15:15:34.382 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:34.573 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:34.573 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:34.621 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:34.621 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:34.637 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:34.637 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:34.989 [TX] USBCTRL 0.00000 1.500 0.00000 0.14194 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:35.085 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:35.085 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:35.149 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:35.149 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:35.149 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:35.149 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:35.438 [TX] USBENABLE
+2026-12-18 15:15:35.454 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:35.597 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:35.597 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:35.692 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:35.692 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:35.692 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:35.692 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:35.979 [TX] USBCTRL 0.00000 1.500 0.00000 0.04556 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:36.075 [RX_STAT] active=1 engage=4095 m2_pos=-0.0438 m3_pos=+0.1794 m2_vel=+0.9022 m3_vel=-2.4615 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:36.108 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:36.108 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:36.224 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:36.224 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:36.224 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:36.224 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:36.461 [TX] USBENABLE
+2026-12-18 15:15:36.477 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:36.604 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:36.604 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:36.748 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:36.748 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:36.748 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:36.748 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:37.067 [TX] USBCTRL 0.00000 1.500 0.00000 -0.00556 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:37.130 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:37.130 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:37.290 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:37.290 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:37.290 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:37.290 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:37.482 [TX] USBENABLE
+2026-12-18 15:15:37.482 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:37.627 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:37.627 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:37.827 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:37.827 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:37.827 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:37.827 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:38.138 [TX] USBCTRL 0.00000 1.500 0.00000 -0.08528 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:38.186 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:38.186 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:38.202 [RX_STAT] active=1 engage=4095 m2_pos=+0.0566 m3_pos=+0.0678 m2_vel=-0.9487 m3_vel=-2.7043 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:38.346 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:38.346 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:38.346 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:38.346 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:38.506 [TX] USBENABLE
+2026-12-18 15:15:38.522 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:38.729 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:38.729 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:38.889 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:38.889 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:38.889 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:38.889 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:39.241 [TX] USBCTRL 0.00000 1.500 0.00000 -0.14778 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:39.256 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:39.256 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:39.415 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:39.415 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:39.415 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:39.431 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:39.559 [TX] USBENABLE
+2026-12-18 15:15:39.575 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:39.782 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:39.782 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:39.943 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:39.943 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:39.959 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:39.959 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:40.296 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:40.296 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:40.360 [RX_STAT] active=1 engage=4095 m2_pos=+0.0933 m3_pos=-0.0805 m2_vel=-1.5998 m3_vel=-1.5664 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:40.489 [TX] USBCTRL 0.00000 1.500 0.00000 -0.15917 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:40.489 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:40.505 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:40.505 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:40.505 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:40.617 [TX] USBENABLE
+2026-12-18 15:15:40.617 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:40.809 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:40.809 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:41.016 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:41.016 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:41.035 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:41.035 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:41.323 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:41.323 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:41.537 [TX] USBCTRL 0.00000 1.500 0.00000 -0.05111 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:41.552 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:41.552 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:41.553 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:41.553 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:41.640 [TX] USBENABLE
+2026-12-18 15:15:41.640 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:41.831 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:41.831 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:42.091 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:42.091 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:42.091 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:42.091 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:42.359 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:42.359 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:42.471 [TX] USBCTRL 0.00000 1.500 0.00000 0.09083 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:42.471 [RX_STAT] active=1 engage=4095 m2_pos=+0.0295 m3_pos=-0.1093 m2_vel=-0.5410 m3_vel=+2.8350 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:42.614 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:42.614 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:42.631 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:42.631 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:42.662 [TX] USBENABLE
+2026-12-18 15:15:42.678 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:42.896 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:42.896 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:43.155 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:43.155 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:43.155 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:43.155 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:43.409 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:43.409 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:43.473 [TX] USBCTRL 0.00000 1.500 0.00000 -0.02833 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:43.696 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:43.696 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:43.696 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:43.696 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:43.712 [TX] USBENABLE
+2026-12-18 15:15:43.729 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:43.952 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:43.952 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:44.223 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:44.223 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:44.223 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:44.223 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:44.481 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:44.481 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:44.510 [TX] USBCTRL 0.00000 1.500 0.00000 0.14194 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:44.589 [RX_STAT] active=1 engage=4095 m2_pos=-0.0290 m3_pos=-0.0522 m2_vel=+0.3660 m3_vel=+3.3328 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1584 m8_fault=0 m9_fault=0
+2026-12-18 15:15:44.750 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:44.750 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:44.759 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:44.759 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:44.765 [TX] USBENABLE
+2026-12-18 15:15:44.797 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:45.012 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:45.012 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:45.291 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:45.291 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:45.291 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:45.291 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:45.565 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:45.565 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:45.755 [TX] USBCTRL 0.00000 1.500 0.00000 0.15333 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:45.819 [TX] USBENABLE
+2026-12-18 15:15:45.823 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:45.823 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:45.823 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:45.835 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:45.835 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:46.090 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:46.090 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:46.346 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:46.346 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:46.362 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:46.362 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:46.586 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:46.586 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:46.747 [RX_STAT] active=1 engage=4095 m2_pos=-0.0835 m3_pos=+0.0883 m2_vel=+1.0062 m3_vel=+1.4879 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1584 m8_fault=0 m9_fault=0
+2026-12-18 15:15:46.856 [TX] USBENABLE
+2026-12-18 15:15:46.856 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:46.894 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:46.894 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:46.894 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:46.894 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:47.049 [TX] USBCTRL 0.00000 1.500 0.00000 0.14194 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:47.113 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:47.113 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:47.420 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:47.420 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:47.420 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:47.426 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:47.608 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:47.624 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:47.880 [TX] USBENABLE
+2026-12-18 15:15:47.897 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:47.944 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:47.944 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:47.944 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:47.944 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:48.120 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:48.120 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:48.328 [TX] USBCTRL 0.00000 1.500 0.00000 0.14194 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:48.470 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:48.486 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:48.486 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:48.486 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:48.658 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:48.658 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:48.869 [RX_STAT] active=1 engage=4095 m2_pos=-0.0595 m3_pos=+0.1584 m2_vel=+0.8828 m3_vel=-0.2612 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:48.901 [TX] USBENABLE
+2026-12-18 15:15:48.901 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:49.021 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:49.021 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:49.021 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:49.021 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:49.178 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:49.181 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:49.540 [TX] USBCTRL 0.00000 1.500 0.00000 0.13639 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:49.543 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:49.543 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:49.550 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:49.550 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:49.699 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:49.699 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:49.920 [TX] USBENABLE
+2026-12-18 15:15:49.930 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:50.082 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:50.082 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:50.082 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:50.082 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:50.193 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:50.226 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:50.611 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:50.611 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:50.623 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:50.623 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:50.655 [TX] USBCTRL 0.00000 1.500 0.00000 0.17611 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:50.704 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:50.741 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:50.972 [TX] USBENABLE
+2026-12-18 15:15:50.990 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:51.000 [RX_STAT] active=1 engage=4095 m2_pos=-0.0246 m3_pos=+0.1827 m2_vel=+0.4633 m3_vel=-0.3693 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:51.131 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:51.131 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:51.131 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:51.147 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:51.211 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:51.261 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:51.674 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:51.674 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:51.674 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:51.674 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:51.737 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:51.770 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:51.928 [TX] USBCTRL 0.00000 1.500 0.00000 0.17611 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:51.992 [TX] USBENABLE
+2026-12-18 15:15:51.992 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:52.200 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:52.200 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:52.200 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:52.216 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:52.264 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:52.280 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:52.728 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:52.735 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:52.735 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:52.735 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:52.792 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:52.792 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:53.014 [TX] USBENABLE
+2026-12-18 15:15:53.014 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:53.046 [TX] USBCTRL 0.00000 1.500 -0.02278 0.17611 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:53.110 [RX_STAT] active=1 engage=4095 m2_pos=-0.0068 m3_pos=+0.1855 m2_vel=+0.0289 m3_vel=-0.1615 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:53.253 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:53.253 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:53.253 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:53.270 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:53.286 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:53.286 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:53.799 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:53.799 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:53.799 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:53.799 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:53.799 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:53.799 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:54.069 [TX] USBENABLE
+2026-12-18 15:15:54.069 [TX] USBCTRL 0.00000 1.500 -0.07944 0.17611 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:54.081 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:54.308 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:54.308 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:54.324 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:54.324 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:54.324 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:54.324 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:54.811 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:54.811 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:54.851 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:54.851 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:54.863 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:54.863 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:55.091 [TX] USBENABLE
+2026-12-18 15:15:55.107 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:55.232 [RX_STAT] active=1 engage=4095 m2_pos=-0.0311 m3_pos=+0.1426 m2_vel=-1.1126 m3_vel=+0.8720 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:55.283 [TX] USBCTRL 0.00000 1.500 -0.10972 0.17611 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:55.315 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:55.323 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:55.394 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:55.396 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:55.396 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:55.396 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:55.809 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:55.857 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:55.923 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:55.923 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:55.923 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:55.923 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:56.112 [TX] USBENABLE
+2026-12-18 15:15:56.112 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:56.320 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:56.400 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:56.448 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:56.464 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:56.464 [TX] USBCTRL 0.00000 1.500 -0.08722 0.17611 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:56.466 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:56.466 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:56.848 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:56.933 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:56.976 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:56.976 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:56.976 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:56.976 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:57.168 [TX] USBENABLE
+2026-12-18 15:15:57.168 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:57.361 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:57.378 [RX_STAT] active=1 engage=4095 m2_pos=-0.0781 m3_pos=+0.1525 m2_vel=+1.1711 m3_vel=+0.3090 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:57.423 [TX] USBCTRL 0.00000 1.500 -0.00389 0.17611 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:57.423 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:57.503 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:57.503 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:57.516 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:57.516 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:57.887 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:57.939 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:58.045 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:58.049 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:58.049 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:58.049 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:58.221 [TX] USBENABLE
+2026-12-18 15:15:58.221 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:58.332 [TX] USBCTRL 0.00000 1.500 0.06056 0.17611 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:58.397 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:58.460 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:58.572 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:58.572 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:58.572 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:58.572 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:58.908 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:58.971 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:59.100 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:59.100 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:59.100 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:59.100 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:59.245 [TX] USBENABLE
+2026-12-18 15:15:59.277 [RX_OTHER] OK USBENABLE
+2026-12-18 15:15:59.420 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:59.493 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:59.501 [RX_STAT] active=1 engage=4095 m2_pos=-0.0166 m3_pos=+0.2283 m2_vel=+1.3953 m3_vel=-1.0001 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:15:59.596 [TX] USBCTRL 0.00000 1.500 0.05694 0.17611 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:15:59.645 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:15:59.647 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:15:59.647 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:15:59.649 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:15:59.940 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:15:59.981 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:00.175 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:00.175 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:00.187 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:00.187 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:00.267 [TX] USBENABLE
+2026-12-18 15:16:00.267 [RX_OTHER] OK USBENABLE
+2026-12-18 15:16:00.450 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:00.508 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:00.700 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:00.700 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:00.711 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:00.711 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:00.716 [TX] USBCTRL 0.00000 1.500 -0.02278 0.17611 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:16:00.971 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:01.004 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:01.238 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:01.238 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:01.238 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:01.240 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:01.307 [TX] USBENABLE
+2026-12-18 15:16:01.322 [RX_OTHER] OK USBENABLE
+2026-12-18 15:16:01.482 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:01.514 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:01.627 [RX_STAT] active=1 engage=4095 m2_pos=+0.0061 m3_pos=+0.1926 m2_vel=-0.7088 m3_vel=-0.4106 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:16:01.774 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:01.774 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:01.774 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:01.774 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:01.977 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:02.025 [TX] USBCTRL 0.00000 1.500 -0.02278 0.17611 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:16:02.028 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:02.298 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:02.298 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:02.298 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:02.298 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:02.313 [TX] USBENABLE
+2026-12-18 15:16:02.313 [RX_OTHER] OK USBENABLE
+2026-12-18 15:16:02.488 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:02.568 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:02.839 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:02.839 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:02.839 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:02.839 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:02.998 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:03.079 [TX] USBCTRL 0.00000 1.500 -0.02278 0.09667 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:16:03.095 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:03.335 [TX] USBENABLE
+2026-12-18 15:16:03.350 [RX_OTHER] OK USBENABLE
+2026-12-18 15:16:03.367 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:03.367 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:03.372 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:03.372 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:03.527 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:03.623 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:03.750 [RX_STAT] active=1 engage=4095 m2_pos=+0.0185 m3_pos=+0.1323 m2_vel=-0.5949 m3_vel=-1.5885 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:16:03.894 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:03.895 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:03.895 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:03.895 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:04.032 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:04.126 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:04.134 [TX] USBCTRL 0.00000 1.500 -0.02278 0.03417 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:16:04.357 [TX] USBENABLE
+2026-12-18 15:16:04.374 [RX_OTHER] OK USBENABLE
+2026-12-18 15:16:04.437 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:04.437 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:04.437 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:04.437 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:04.542 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:04.629 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:04.964 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:04.966 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:04.966 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:04.966 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:05.045 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:05.159 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:05.252 [TX] USBCTRL 0.00000 1.500 -0.02278 -0.02833 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:16:05.380 [TX] USBENABLE
+2026-12-18 15:16:05.382 [RX_OTHER] OK USBENABLE
+2026-12-18 15:16:05.476 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:05.476 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:05.476 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:05.476 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:05.556 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:05.657 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:05.880 [RX_STAT] active=1 engage=4095 m2_pos=+0.0469 m3_pos=+0.0236 m2_vel=-1.0860 m3_vel=-0.7969 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:16:06.019 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:06.019 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:06.019 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:06.019 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:06.067 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:06.179 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:06.400 [TX] USBENABLE
+2026-12-18 15:16:06.401 [RX_OTHER] OK USBENABLE
+2026-12-18 15:16:06.528 [TX] USBCTRL 0.00000 1.500 -0.02278 -0.02833 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:16:06.553 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:06.553 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:06.559 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:06.559 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:06.575 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:06.672 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:07.072 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:07.072 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:07.072 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:07.072 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:07.089 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:07.200 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:07.455 [TX] USBENABLE
+2026-12-18 15:16:07.456 [RX_OTHER] OK USBENABLE
+2026-12-18 15:16:07.594 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:07.615 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:07.615 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:07.615 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:07.615 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:07.696 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:07.839 [TX] USBCTRL 0.00000 1.500 -0.02278 -0.02833 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:16:08.002 [RX_STAT] active=1 engage=4095 m2_pos=+0.0300 m3_pos=-0.0326 m2_vel=-0.7388 m3_vel=-0.0542 m2_fault=0 m3_fault=0 bus1=1 bus2=1 m8_pos=-0.0112 m9_pos=-0.1582 m8_fault=0 m9_fault=0
+2026-12-18 15:16:08.102 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:08.144 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:08.145 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:08.145 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:08.145 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:08.207 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:08.480 [TX] USBENABLE
+2026-12-18 15:16:08.480 [RX_OTHER] OK USBENABLE
+2026-12-18 15:16:08.629 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:08.672 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:08.672 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:08.672 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:08.672 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:08.720 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:09.118 [TX] USBCTRL 0.00000 1.500 -0.02278 -0.02833 2.000 0.00000 0.05556 3.000 0.00000 1.500 0.00000 1.500 0.00000 0.00000 2.000 0.00000 0.05556 3.000 0.00000 1.500
+2026-12-18 15:16:09.146 [RX_OTHER] [DIFF-STUCK] M10/M11 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:09.197 [RX_OTHER] [WARN] M4 abs_position NaN - no encoder data!
+2026-12-18 15:16:09.197 [RX_OTHER] [WARN] M5 abs_position NaN - no encoder data!
+2026-12-18 15:16:09.197 [RX_OTHER] [WARN] M10 abs_position NaN - no encoder data!
+2026-12-18 15:16:09.197 [RX_OTHER] [WARN] M11 abs_position NaN - no encoder data!
+2026-12-18 15:16:09.253 [RX_OTHER] [DIFF-STUCK] M4/M5 encoder unchanged x255 | err=0.0/20.0 deg | speed=15.00
+2026-12-18 15:16:09.501 [TX] USBENABLE
+2026-12-18 15:16:09.517 [RX_OTHER] OK USBENABLE
+2026-12-18 15:16:09.581 [CONN] disconnect_requested
+2026-12-18 15:16:09.581 [TX] USBSTOP
+2026-12-18 15:16:09.581 [CONN] disconnected
+2026-12-18 15:20:03.388 [CONN] disconnect_requested
+2026-12-18 15:20:03.388 [CONN] disconnected
+2026-12-18 15:20:03.388 [SESSION] stop

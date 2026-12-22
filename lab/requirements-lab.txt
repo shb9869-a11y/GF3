@@ -1,0 +1,12 @@
+# GF3 Lab main environment (lab/.venv, Python 3.12)
+# Robot Hospital, tview and the GF3 control program.
+# numpy / opencv / websockets / mediapipe use the same versions as BodyTracker3D (confirmed working together).
+moteus
+moteus-gui
+pyserial
+pyyaml
+matplotlib
+numpy==2.5.5
+opencv-python==5.1.0.95
+websockets==17.4
+mediapipe==1.4.0

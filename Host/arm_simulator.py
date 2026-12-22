@@ -45,7 +45,7 @@ HEAD_HEIGHT = 0.20          # mask height
 NECK_LEN = 0.17             # chest top -> chin
 
 # Robot's left arm (M1-M6) is on the viewer's right when seen from the front
-# ("로봇 기준 왼쪽이 낮은 숫자"). +1 = +X side of the picture.
+# ("lower numbers are on the robot's left"). +1 = +X side of the picture.
 ARM_SIDE = {"L": +1.0, "R": -1.0}
 
 # Joint axes in the arm's local frame (x = outward from the column,
@@ -62,7 +62,7 @@ JOINT_AXES = {
     "w":    ("z", +1.0),   # M6/M12 wrist roll around the forearm axis
 }
 # Shoulder Y is the lift axis.  0 = arms stretched out horizontally to the
-# sides (실제 로봇의 0점).  From there the arm goes down or up.
+# sides (the real robot's zero).  From there the arm goes down or up.
 # SHOULDER_LIFT_ZERO is the angle (from hanging down) that Shoulder Y = 0 means.
 SHOULDER_LIFT_ZERO = 90.0
 # Which way a positive Shoulder Y value moves the arm, for BOTH arms:

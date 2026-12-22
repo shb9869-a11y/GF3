@@ -263,8 +263,11 @@ class GF3UsbControlGui:
         self.camera_source_var = tk.StringVar(value="BodyTracker3D")
         self.bt3d_url_var = tk.StringVar(value="ws://127.0.0.1:8765")
         # BodyTracker3D folder: the control program starts its server by itself
-        self.bt3d_dir = os.environ.get(
-            "BODYTRACKER3D_DIR", os.path.join(os.path.expanduser("~"), "Desktop", "BodyTracker3D"))
+        # order: BODYTRACKER3D_DIR env > GF3/lab/BodyTracker3D (GF3 Lab bundle) > ~/Desktop/BodyTracker3D
+        _bundled = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lab", "BodyTracker3D")
+        self.bt3d_dir = os.environ.get("BODYTRACKER3D_DIR") or (
+            _bundled if os.path.exists(os.path.join(_bundled, "server.py"))
+            else os.path.join(os.path.expanduser("~"), "Desktop", "BodyTracker3D"))
         self.bt3d_proc = None
         self.camera_world_mode = False
         self.camera_running = False
@@ -1949,7 +1952,7 @@ class GF3UsbControlGui:
                 prev = 0.0
         if conf < self.SHOULDER_SWING_MIN_CONF:
             # A: arm near vertical (attention / hands up): forward-back is undefined.
-            # Go back to 0 (arm-out reference) at the rate limit, so "차렷" always ends at 0.
+            # Go back to 0 (arm-out reference) at the rate limit, so "arms at sides" (attention pose) always ends at 0.
             target = 0.0
         rate = abs(self._get_map_var("sh_z_rate", 60.0))
         dt = 0.05 if state["t"] is None else min(0.2, max(0.0, now - state["t"]))

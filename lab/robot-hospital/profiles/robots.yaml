@@ -1,0 +1,29 @@
+# Motor number map per robot
+#
+#   hospital setup --robot gf3 --motor 4      → CAN id 4, profile and layers chosen automatically
+#   hospital map gf3                          → show as a table
+#   hospital diag --robot gf3                 → compare every motor with the map
+#
+# motor number = CAN id.
+# Motors with choices (GF3 4–6, 10–12: C1 boards) pick 4108 / 5008 during setup
+#   (or pass --profile small_c1_4108_24v / --profile c1_5008_24v instead of being asked). Signs and gear ratios follow the
+# 2026-07-11 Google Sheet "GF3 motor sign and output ratio".
+
+gf3:
+  name: "GF3"
+  source: "Google Sheet GF3 motor sign and output ratio (2026-07-11, #project-gf3) + Slack 2025-12 · 2026-01 · 2026-05"
+  motors:
+    1:  {joint: "left shoulder Z",          profile: middle_2026,       layers: [sign_neg, lownoise],                  check: "confirm it is a medium actuator"}
+    2:  {joint: "left shoulder XY (diff.)", profile: middle_2026,       layers: [sign_neg, lownoise]}
+    3:  {joint: "left shoulder XY (diff.)", profile: middle_2026,       layers: [sign_pos, lownoise]}
+    4:  {joint: "left elbow (diff.)",       profile: small_c1_4108_24v, layers: [sign_neg, ratio_direct], choices: [small_c1_4108_24v, c1_5008_24v]}
+    5:  {joint: "left elbow (diff.)",       profile: small_c1_4108_24v, layers: [sign_pos, ratio_direct], choices: [small_c1_4108_24v, c1_5008_24v]}
+    6:  {joint: "left wrist",               profile: small_c1_4108_24v, layers: [sign_pos, ratio_direct, pid_direct], choices: [small_c1_4108_24v, c1_5008_24v]}
+    7:  {joint: "right shoulder Z",         profile: middle_2026,       layers: [sign_neg, lownoise],                  check: "confirm it is a medium actuator"}
+    8:  {joint: "right shoulder XY (diff.)", profile: middle_2026,      layers: [sign_neg, lownoise]}
+    9:  {joint: "right shoulder XY (diff.)", profile: middle_2026,      layers: [sign_pos, lownoise]}
+    10: {joint: "right elbow (diff.)",      profile: small_c1_4108_24v, layers: [sign_neg, ratio_direct], choices: [small_c1_4108_24v, c1_5008_24v]}
+    11: {joint: "right elbow (diff.)",      profile: small_c1_4108_24v, layers: [sign_pos, ratio_direct], choices: [small_c1_4108_24v, c1_5008_24v]}
+    12: {joint: "right wrist",              profile: small_c1_4108_24v, layers: [sign_pos, ratio_direct, pid_direct], choices: [small_c1_4108_24v, c1_5008_24v]}
+    13: {joint: "neck (diff.)",             profile: gf3_neck_2025,     layers: [sign_neg]}
+    14: {joint: "neck (diff.)",             profile: gf3_neck_2025,     layers: [sign_pos]}

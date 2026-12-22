@@ -1,0 +1,5 @@
+2026-12-14 11:33:44.346 [SESSION] start pid=13928 cwd=C:\Users\woozo\Documents\GitHub\GF3\Host
+2026-12-14 11:33:44.346 [SESSION] python=C:\Users\woozo\AppData\Local\Programs\Python\Python312\python.exe
+2026-12-14 11:34:51.882 [CONN] disconnect_requested
+2026-12-14 11:34:51.882 [CONN] disconnected
+2026-12-14 11:34:51.882 [SESSION] stop

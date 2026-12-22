@@ -1,0 +1,138 @@
+# Robot Hospital 2.0 — actuator profiles
+#
+# profile = list of layers (cfg files). Applied top to bottom (later values win).
+# During setup, optional layers (sign, pid, ...) can be added with --layer.
+# The per-robot motor number → profile/layer map is in robots.yaml (GF3 etc.).
+#
+# common_layers : values written *before* calibration (encoder, aux settings, ...)
+# layers        : values written *after* calibration (PID, gear ratio, direction, ...)
+# options       : layer names selectable with --layer → file
+# firmware      : latest (studio rule, default) | .elf path | null (not checked)
+# board         : r4 | c1 … used to pick the file when a release has per-board .elf files
+# min_voltage   : diag warns below this voltage (prevents faults 33 and 40)
+# conf_version  : which firmware the cfg values were written for (default 0x0107 = 263).
+#                 If the device firmware is newer, hospital/compat.py converts keys and units automatically.
+#                 If it differs per file, write  # conf-version: 0x010c  at the top of the cfg.
+
+small_2023:
+  description: "small geared actuator (Aha feet / old GF3 small arm joints, gear ratio 0.018307)"
+  controller: "moteus R4"
+  board: r4
+  firmware: latest
+  min_voltage: 22.0
+  common_layers: [small_common_2026.cfg]
+  layers: [small_individual_2023.cfg]
+  options:
+    sign_neg: sign_diff_left.cfg
+    sign_pos: sign_diff_right.cfg
+    diff_left: sign_diff_left.cfg
+    diff_right: sign_diff_right.cfg
+    ratio_direct: ratio_direct.cfg
+    pid_direct: pid_direct_4_1.cfg
+  calibrate:
+    bw_hz: 1000
+    warn: "calibrate only when detached from the robot (no load) (the external encoder is not needed)"
+  zero_external_encoder: true
+  test_move: {velocity: 0.1, max_torque: 30, seconds: 2}
+
+middle_2026:
+  description: "medium actuator (MJ5208 + R4, conf_middle shared by Aha / GF3 shoulders)"
+  controller: "moteus R4"
+  board: r4
+  firmware: latest
+  min_voltage: 22.0
+  common_layers: [middle_2026.cfg, aux2_encoder_fix.cfg]
+  layers: []
+  options:
+    sign_neg: sign_diff_left.cfg
+    sign_pos: sign_diff_right.cfg
+    diff_left: sign_diff_left.cfg
+    diff_right: sign_diff_right.cfg
+    lownoise: pid_lownoise_2026_05.cfg
+    v12: pid_12v_2025.cfg
+    encoder_fix: aux2_encoder_fix.cfg
+  calibrate:
+    bw_hz: 1000
+    warn: "calibrate only when detached from the robot (no load) (the external encoder is not needed)"
+  zero_external_encoder: true
+  test_move: {velocity: 0.1, max_torque: 5, seconds: 2}
+
+small_c1_4108_24v:
+  description: "small 4008/4108 + moteus C1, 24V (2026 GF3 elbows and wrists)"
+  controller: "moteus C1"
+  board: c1
+  firmware: latest
+  min_voltage: 22.0
+  # values from the studio repository Moteus2026/conf/4108_C1_24V/conf.cfg (copied 2026-12-18)
+  common_layers: [small_c1_4108_24v.cfg]
+  layers: []
+  options:
+    sign_neg: sign_diff_left.cfg
+    sign_pos: sign_diff_right.cfg
+    ratio_direct: ratio_direct.cfg
+    pid_direct: pid_direct_4_1.cfg
+  calibrate:
+    bw_hz: 1000
+    warn: "calibrate only when detached from the robot (no load) (the external encoder is not needed)"
+  zero_external_encoder: true
+  test_move: {velocity: 0.1, max_torque: 5, seconds: 2}
+
+c1_5008_24v:
+  description: "5008 + moteus C1, 24V (Aha)"
+  controller: "moteus C1"
+  board: c1
+  firmware: latest
+  min_voltage: 22.0
+  # values from the studio repository Moteus2026/conf/5008_C1_24V/conf.cfg (copied 2026-12-18)
+  common_layers: [c1_5008_24v.cfg]
+  layers: []
+  options:
+    sign_neg: sign_diff_left.cfg
+    sign_pos: sign_diff_right.cfg
+    ratio_direct: ratio_direct.cfg       # when a 5008 is used in a GF3 elbow / wrist position
+    pid_direct: pid_direct_4_1.cfg
+  calibrate:
+    bw_hz: 1000
+    warn: "calibrate only when detached from the robot (no load) (the external encoder is not needed)"
+  zero_external_encoder: true
+  test_move: {velocity: 0.1, max_torque: 5, seconds: 2}
+
+gf3_neck_2025:
+  description: "GF3 neck 13 & 14 (2024 common values + 2025-12 firmware 268 setup)"
+  controller: "moteus R4"
+  board: r4
+  firmware: latest
+  min_voltage: 22.0
+  common_layers: [gf3_arm_2024/common.cfg]
+  layers: [gf3_neck_2025.cfg, gf3_arm_2024/slip_neck.cfg]
+  options:
+    sign_neg: sign_diff_left.cfg
+    sign_pos: sign_diff_right.cfg
+  calibrate:
+    bw_hz: 1000
+    warn: "calibrate only when detached from the robot (no load) (the external encoder is not needed)"
+  zero_external_encoder: true
+  test_move: {velocity: 0.1, max_torque: 5, seconds: 2}
+
+gf3_arm_2024:
+  description: "(archive) GF3 arm and neck 2024 settings — random-entity/o_proj_swtl_ezpmmoteus"
+  controller: "moteus R4 (pi3hat / fdcanusb)"
+  board: r4
+  firmware: latest
+  min_voltage: 22.0
+  common_layers: [gf3_arm_2024/common.cfg]
+  layers: []
+  options:
+    sgn_saj: gf3_arm_2024/sgn_saj.cfg
+    sgn_dj_l: gf3_arm_2024/sgn_dj_l.cfg
+    sgn_dj_r: gf3_arm_2024/sgn_dj_r.cfg
+    shoulder_z: [gf3_arm_2024/pid_shoulder_z.cfg, gf3_arm_2024/slip_shoulder_z.cfg]
+    shoulder_xy: [gf3_arm_2024/pid_shoulder_xy.cfg, gf3_arm_2024/slip_shoulder_xy.cfg]
+    elbow: [gf3_arm_2024/pid_elbow.cfg, gf3_arm_2024/slip_elbow.cfg]
+    wrist: [gf3_arm_2024/pid_wrist.cfg, gf3_arm_2024/slip_wrist.cfg]
+    neck: [gf3_arm_2024/pid_neck.cfg, gf3_arm_2024/slip_neck.cfg]
+  calibrate:
+    bw_hz: 1000
+    warn: "calibrate only when detached from the robot (no load) (the external encoder is not needed)"
+  zero_external_encoder: true
+  test_move: {velocity: 0.1, max_torque: 5, seconds: 2}
