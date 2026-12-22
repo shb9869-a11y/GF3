@@ -12,3 +12,7 @@ lab/.venv/
 lab/BodyTracker3D/.venv/
 lab/BodyTracker3D/server_from_gf3.log
 lab/robot-hospital/*.egg-info/
+
+Host/logs/
+Host/models/
+Host/moteus-cal-*.log
