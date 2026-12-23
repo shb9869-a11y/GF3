@@ -52,8 +52,9 @@ class BaseLink:
         return val
 
     async def conf_enumerate(self) -> dict[str, str]:
-        # The full config list is hundreds of lines and takes a while over CAN (over 3 s on Windows fdcanusb)
-        out = await self.command("conf enumerate", timeout=60.0)
+        # The full config list is hundreds of lines. Over Windows fdcanusb it can take well over 30 s
+        # (2026-12-23: a C1 on firmware 0x010000 needed more than 30 s). A heartbeat line prints every 5 s meanwhile.
+        out = await self.command("conf enumerate", timeout=120.0)
         values = {}
         for line in out.splitlines():
             parts = line.strip().split(None, 1)
@@ -86,6 +87,64 @@ class BaseLink:
 
 
 # ---------------------------------------------------------------------------
+# moteus_tool can wait forever when CAN traffic is lost (e.g. "Writing config 0%").
+# Every call gets a time limit; past it the process is killed and the step fails with a clear message.
+TOOL_TIMEOUTS_S = {"--flash": 300, "--calibrate": 240, "--restore-config": 120}
+DEFAULT_TOOL_TIMEOUT_S = 180
+TIMEOUT_RC = 124
+
+
+def tool_timeout(args) -> float:
+    for flag, sec in TOOL_TIMEOUTS_S.items():
+        if flag in args:
+            return sec
+    return DEFAULT_TOOL_TIMEOUT_S
+
+
+def run_tool(cmd: list[str], timeout: float) -> int:
+    """Run moteus_tool with a time limit. Returns its exit code, or TIMEOUT_RC if it had to be stopped."""
+    proc = subprocess.Popen(cmd)
+    try:
+        return proc.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            pass
+        print(f"\n   ⏱️  moteus_tool did not finish within {timeout:.0f} s and was stopped.\n"
+              "      Usually the CAN link dropped. Power-cycle the motor, check that only one motor is connected,\n"
+              "      close tview / GF3 Control, and run the same command again.")
+        return TIMEOUT_RC
+
+
+class _Heartbeat:
+    """Print 'still waiting' every few seconds while a slow command runs, so it never looks frozen."""
+
+    def __init__(self, label: str, every: float = 5.0):
+        self.label, self.every, self.task = label, every, None
+
+    async def _run(self):
+        waited = 0.0
+        while True:
+            await asyncio.sleep(self.every)
+            waited += self.every
+            print(f"   … still waiting for the motor ({self.label}, {waited:.0f} s)", flush=True)
+
+    async def __aenter__(self):
+        self.task = asyncio.ensure_future(self._run())
+        return self
+
+    async def __aexit__(self, *exc):
+        self.task.cancel()
+        try:
+            await self.task
+        except BaseException:
+            pass
+        return False
+
+
+# ---------------------------------------------------------------------------
 class RealLink(BaseLink):
     def __init__(self, can_id: int, transport_argv: list[str]):
         import moteus  # lazy import: not needed when only --sim is used
@@ -97,9 +156,10 @@ class RealLink(BaseLink):
         targs = p.parse_args(transport_argv)
         try:
             self.transport = moteus.get_singleton_transport(targs)
-        except RuntimeError as e:
-            raise LinkError("CAN adapter not found — check the fdcanusb USB connection / --fdcanusb /dev/ttyACM0 / "
-                            "--can-chan can0. To practise only, use --sim\n   (" + str(e)[:160] + ")") from e
+        except Exception as e:  # RuntimeError (not found) or SerialException (port busy / access denied)
+            raise LinkError("cannot open the CAN adapter — check the fdcanusb USB connection and the port name "
+                            "(--fdcanusb COM7 / /dev/ttyACM0).\n   If tview or GF3 Control is open on the same port, "
+                            "close it first. To practise only, use --sim\n   (" + str(e)[:160] + ")") from e
         self.controller = moteus.Controller(id=can_id, transport=self.transport)
         self.stream = moteus.Stream(self.controller)
         self._ready = False
@@ -111,7 +171,7 @@ class RealLink(BaseLink):
             await self.drain()
             self._ready = True
 
-    async def drain(self, quiet_s: float = 0.5, max_s: float = 90.0) -> int:
+    async def drain(self, quiet_s: float = 0.5, max_s: float = 5.0) -> int:
         """Read and discard all leftover output on the diagnostic channel.
 
         If output from an earlier command (e.g. a timed-out conf enumerate) is left over,
@@ -141,9 +201,14 @@ class RealLink(BaseLink):
     async def command(self, line: str, timeout: float = 3.0, any_response: bool = False) -> str:
         await self._prepare()
         try:
-            out = await asyncio.wait_for(
+            coro = asyncio.wait_for(
                 self.stream.command(line.encode("latin1"), allow_any_response=any_response),
                 timeout=timeout)
+            if timeout > 6:
+                async with _Heartbeat(line[:30]):
+                    out = await coro
+            else:
+                out = await coro
         except self.moteus.CommandError as e:
             raise LinkError(str(e)) from e
         except asyncio.TimeoutError as e:
@@ -204,6 +269,41 @@ class RealLink(BaseLink):
     async def stop(self) -> None:
         await self.controller.set_stop()
 
+    async def conf_enumerate(self) -> dict[str, str]:
+        """Read every setting. If the live read does not finish, fall back to moteus_tool --dump-config."""
+        try:
+            return await BaseLink.conf_enumerate(self)
+        except LinkError:
+            print("   ↪ live read did not finish — reading the settings with moteus_tool --dump-config instead", flush=True)
+        values = self.dump_config_via_tool()
+        if not values:
+            raise LinkError(f"could not read the settings of id {self.can_id} (live read and moteus_tool both failed) — "
+                            "power-cycle the motor and run again")
+        return values
+
+    def dump_config_via_tool(self, timeout: float = 180.0) -> dict[str, str]:
+        import tempfile
+        cmd = [sys.executable, "-m", "moteus.moteus_tool", "--target", str(self.can_id),
+               *self.transport_argv, "--dump-config"]
+        self.release()
+        try:
+            with tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as out:
+                proc = subprocess.Popen(cmd, stdout=out, stderr=subprocess.STDOUT)
+                try:
+                    proc.wait(timeout=timeout)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    return {}
+                out.seek(0)
+                values = {}
+                for line in out.read().splitlines():
+                    parts = line.strip().split(None, 1)
+                    if len(parts) == 2 and "." in parts[0]:
+                        values[parts[0]] = parts[1]
+                return values
+        finally:
+            self.reopen()
+
     def release(self) -> None:
         """Close the connection so moteus_tool can open the same fdcanusb port."""
         if self.transport is None:
@@ -245,7 +345,7 @@ class RealLink(BaseLink):
         cmd = [sys.executable, "-m", "moteus.moteus_tool", "--target", str(self.can_id),
                *self.transport_argv, *args]
         print("  $", " ".join(shlex.quote(c) for c in cmd))
-        return subprocess.call(cmd)
+        return run_tool(cmd, tool_timeout(args))
 
 
 # ---------------------------------------------------------------------------

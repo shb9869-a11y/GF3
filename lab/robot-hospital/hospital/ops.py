@@ -31,6 +31,11 @@ class Report:
         return {"ok": self.ok, "steps": [{"step": s, "result": r, "note": n} for s, r, n in self.steps]}
 
 
+def begin(step: str, hint: str = "") -> None:
+    """Announce a step before it starts, so a long step never looks frozen."""
+    print(f"▶ {step}" + (f" ({hint})" if hint else "") + " …", flush=True)
+
+
 def ask(msg: str, yes: bool) -> bool:
     if yes:
         print(f"   {msg} → auto-approved (--yes)")
@@ -95,8 +100,9 @@ async def _firmware_step(link, rep, prof, st, flash, keep_firmware, online, yes,
         rep.add("Firmware", "warn", f"update skipped by user — current {fwmod.fmt(cur)}, latest {fw.version_hex}")
         return
     await link.drain()  # so moteus_tool does not read earlier output as its answer
+    begin("Firmware upload", "1–3 min, do not unplug")
     if link.tool("--flash", str(fw.path)) != 0:
-        raise Abort("firmware upload failed")
+        raise Abort("firmware upload failed or timed out — power-cycle the motor and run setup again")
     st2 = await link.status()
     new = fwmod.parse_version(st2.get("firmware"))
     if fw.version is not None and new != fw.version:
@@ -197,7 +203,9 @@ async def find_and_fix_id(link: BaseLink, want: int, scan=range(1, 33)) -> str |
     order = [1] + [i for i in scan if i not in (1, want)]
     print(f"   🔎 id {want} does not answer — searching the bus for the motor (id {order[0]}~{max(order)})...")
     found = []
-    for cid in order:
+    for n, cid in enumerate(order, 1):
+        if n % 8 == 1:
+            print(f"      checking id {cid}… ({n}/{len(order)})", flush=True)
         if await _responds(link, cid):
             found.append(cid)
             if cid == 1 and len(found) == 1:
@@ -275,6 +283,7 @@ async def setup(link: BaseLink, reg: Registry, prof: Profile, layers: list[str],
             rep.add("Pre-check", "warn" if result == "fail" else result, note)
 
         # 1. backup
+        begin("Backup before", "reads every setting, can take 1–2 min on Windows")
         rep.add("Backup before", "ok", await backup(link, reg, tag, "before"))
 
         # 2. firmware — rule: latest firmware
@@ -284,6 +293,7 @@ async def setup(link: BaseLink, reg: Registry, prof: Profile, layers: list[str],
         if factory_reset:
             if not ask("conf default will erase all settings (the CAN id is put back). Continue?", yes):
                 raise Abort("cancelled by user")
+            begin("Factory reset", "a few seconds")
             rep.add("Factory reset", "ok", await factory_reset_keep_id(link))
 
         # 4. common values — keys converted for the device firmware version
@@ -307,12 +317,14 @@ async def setup(link: BaseLink, reg: Registry, prof: Profile, layers: list[str],
             ext_off = await external_encoder_off(link, expected)
             try:
                 await link.drain()
+                begin("Calibration", "30–90 s, the motor turns")
                 ok = link.tool("--calibrate", "--cal-bw-hz", str(prof.calibrate.get("bw_hz", 1000))) == 0
             finally:
                 if ext_off:
                     await external_encoder_restore(link, ext_off)
             if not ok:
-                raise Abort("calibration failed — check fault 32 (magnet/encoder) and 33 (power)")
+                raise Abort("calibration failed or timed out — check fault 32 (magnet/encoder) and 33 (power), "
+                            "power-cycle and run setup again")
             rep.add("Calibration", "ok", f"bw {prof.calibrate.get('bw_hz', 1000)} Hz"
                     + (" (external encoder off during calibration → back on)" if ext_off else ""))
         else:
@@ -337,6 +349,7 @@ async def setup(link: BaseLink, reg: Registry, prof: Profile, layers: list[str],
             rep.add("External encoder zero", "skip", "no --zero" if prof.zero_external_encoder else "not used by this profile")
 
         # 8. read-back verification — the core of this job
+        begin("Read-back check", "reads every setting, can take 1–2 min on Windows")
         d = await verify(link, expected)
         if d:
             lines = [f"{k}: expected {e} / actual {a}" for k, e, a in d]

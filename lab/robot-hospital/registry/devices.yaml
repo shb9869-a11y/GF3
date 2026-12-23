@@ -1,1 +1,29 @@
-devices: []
+devices:
+- tag: ACT-0001
+  status: active
+  robot: GF3 motor 8 right shoulder XY (diff.)
+  can_id: 8
+  profile: middle_2026
+  layers:
+  - sign_neg
+  - lownoise
+- tag: ACT-0002
+  status: active
+  robot: GF3 motor 6 left wrist
+  can_id: 6
+  profile: small_c1_4108_24v
+  layers:
+  - sign_pos
+  - ratio_direct
+  - pid_direct
+  firmware: '0x10100'
+- tag: ACT-0003
+  status: active
+  robot: GF3 motor 12 right wrist
+  can_id: 12
+  profile: small_c1_4108_24v
+  layers:
+  - sign_pos
+  - ratio_direct
+  - pid_direct
+  firmware: '0x10100'

@@ -57,6 +57,7 @@ Compiles `src/` and uploads it to the Teensy. Close GF3 Control first. The first
 | Fault 33 | almost always power: battery / cable / power supply |
 | Weak torque on C1 boards | C1 peak is ~20 A; right after power-on the FET temperature limit (106) cuts current for ~1 min |
 
+**Field manual for motor setup (every step, timings, what to do when it stops): `lab/robot-hospital/MANUAL.md`.**
 Fault codes and more: `lab/robot-hospital/README.md`. History of this work: `WORKLOG_261210_shb.md`.
 
 ## Folder layout

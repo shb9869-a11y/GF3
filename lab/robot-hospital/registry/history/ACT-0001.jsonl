@@ -1,0 +1,1 @@
+{"time": "2026-12-22T18:43:38+09:00", "who": "woozo", "host": "w36", "event": "setup", "profile": "middle_2026", "layers": ["sign_neg", "lownoise"], "can_id": 8, "firmware": null, "ok": false, "steps": [{"step": "Aborted", "result": "fail", "note": "neither id 8 nor any other id (1~32) answers — check power, CAN wiring, termination"}]}

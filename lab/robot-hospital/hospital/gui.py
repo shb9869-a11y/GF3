@@ -121,6 +121,7 @@ class App(tk.Tk):
         ttk.Button(b, text="Fix ID", command=self.do_fixid).pack(side="left", padx=4)
         ttk.Button(b, text="Open tview", command=self.do_tview).pack(side="left", padx=4)
         ttk.Button(b, text="Show map", command=self.do_map).pack(side="left", padx=4)
+        ttk.Button(b, text="Manual", command=self.do_manual).pack(side="left", padx=4)
         self.btn_stop = ttk.Button(b, text="■ Stop", command=self.do_stop, state="disabled")
         self.btn_stop.pack(side="right", padx=4)
         ttk.Button(b, text="Clear", command=lambda: self.log.delete("1.0", "end")).pack(side="right", padx=4)
@@ -267,6 +268,18 @@ class App(tk.Tk):
             self._say(f"\nOpening tview: {' '.join(cmd[2:])}\n(close tview before running setup again in this app)\n")
         except Exception as e:
             messagebox.showerror("tview", f"could not open tview: {e}\npip install moteus-gui")
+
+    def do_manual(self):
+        path = HERE / "MANUAL.md"
+        try:
+            if os.name == "nt":
+                os.startfile(path)  # noqa: S606
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", str(path)])
+            else:
+                subprocess.Popen(["xdg-open", str(path)])
+        except Exception as e:
+            messagebox.showinfo("Manual", f"{path}\n({e})")
 
     def do_stop(self):
         if self.proc and self.proc.poll() is None:

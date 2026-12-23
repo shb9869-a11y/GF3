@@ -443,3 +443,42 @@ def test_find_and_fix_id_refuses_two_motors():
             raise ops.LinkError("no response")
     with pytest.raises(ops.Abort):
         run(ops.find_and_fix_id(TwoMotors(can_id=9), 9, scan=range(1, 8)))
+
+
+# ---- 2026-12-23: nothing may hang forever ---------------------------------------
+def test_tool_timeouts_per_action():
+    from hospital import link as L
+    assert L.tool_timeout(("--flash", "x.elf")) == 300
+    assert L.tool_timeout(("--calibrate", "--cal-bw-hz", "1000")) == 240
+    assert L.tool_timeout(("--dump-config",)) == L.DEFAULT_TOOL_TIMEOUT_S
+
+
+def test_run_tool_stops_a_hung_process(capsys):
+    import sys
+    from hospital import link as L
+    rc = L.run_tool([sys.executable, "-c", "import time; time.sleep(30)"], timeout=0.5)
+    assert rc == L.TIMEOUT_RC
+    assert "did not finish" in capsys.readouterr().out
+
+
+def test_heartbeat_prints_while_waiting(capsys):
+    import asyncio
+    from hospital import link as L
+
+    async def slow():
+        async with L._Heartbeat("conf enumerate", every=0.1):
+            await asyncio.sleep(0.35)
+    run(slow())
+    assert "still waiting" in capsys.readouterr().out
+
+
+def test_conf_enumerate_falls_back_to_moteus_tool(monkeypatch):
+    from hospital import link as L
+    rl = L.RealLink.__new__(L.RealLink)
+    rl.can_id = 6
+
+    async def boom(self):
+        raise L.LinkError("no response (id 6): conf enumerate")
+    monkeypatch.setattr(L.BaseLink, "conf_enumerate", boom)
+    monkeypatch.setattr(L.RealLink, "dump_config_via_tool", lambda self, timeout=180.0: {"id.id": "6"})
+    assert run(rl.conf_enumerate()) == {"id.id": "6"}

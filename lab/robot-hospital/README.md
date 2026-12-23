@@ -2,6 +2,8 @@
 
 A tool for the seoul-open-media studio's moteus actuators: **set up a motor with one command, check that the settings really went in, and keep a history for every device.**
 
+**Setting up a motor in the field? Read [MANUAL.md](MANUAL.md)** — checklist, every step, how long it takes, what to do when it stops.
+
 It gathers the procedures and setting values that were scattered across Slack `#moteus-hospital`, `#project-gf3`, the Media City channels and others into one place.
 
 ## Why
