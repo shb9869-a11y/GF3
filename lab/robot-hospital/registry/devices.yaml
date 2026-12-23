@@ -27,3 +27,21 @@ devices:
   - ratio_direct
   - pid_direct
   firmware: '0x10100'
+- tag: ACT-0004
+  status: active
+  robot: GF3 motor 1 left shoulder Z
+  can_id: 1
+  profile: middle_2026
+  layers:
+  - sign_neg
+  - lownoise
+  firmware: '0x10100'
+- tag: ACT-0005
+  status: active
+  robot: GF3 motor 2 left shoulder XY (diff.)
+  can_id: 2
+  profile: middle_2026
+  layers:
+  - sign_neg
+  - lownoise
+  firmware: '0x10100'

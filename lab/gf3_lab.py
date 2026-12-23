@@ -107,7 +107,7 @@ class Lab(tk.Tk):
                    command=self.open_control).pack(fill="x", **pad)
         row = ttk.Frame(b)
         row.pack(fill="x", **pad)
-        ttk.Button(row, text="tview", command=self.open_tview).pack(side="left", expand=True, fill="x")
+        ttk.Button(row, text="tview (all motors)", command=self.open_tview).pack(side="left", expand=True, fill="x")
         ttk.Button(row, text="Upload Teensy firmware", command=self.upload_teensy).pack(side="left", expand=True,
                                                                                      fill="x", padx=(6, 0))
 

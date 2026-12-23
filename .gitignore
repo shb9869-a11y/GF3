@@ -15,4 +15,8 @@ lab/robot-hospital/*.egg-info/
 
 Host/logs/
 Host/models/
-Host/moteus-cal-*.log
+# calibration reports moteus_tool writes in whatever folder it runs from
+moteus-cal-*.log
+
+# recorded takes (camera images, videos) stay on this computer
+Host/takes/

@@ -59,7 +59,7 @@ JOINT_AXES = {
     "sh_y": ("y", -1.0),   # M3/M9  shoulder differential axis 2: raise the arm (lift)
     "el_x": ("z", +1.0),   # M4/M10 elbow differential axis 1: twist of the forearm
     "el_y": ("x", -1.0),   # M5/M11 elbow differential axis 2: bend (0..100 deg)
-    "w":    ("z", +1.0),   # M6/M12 wrist roll around the forearm axis
+    "w":    ("x", +1.0),   # M6/M12 wrist side-to-side tilt (in the palm plane, 2026-12-23)
 }
 # Shoulder Y is the lift axis.  0 = arms stretched out horizontally to the
 # sides (the real robot's zero).  From there the arm goes down or up.
@@ -70,10 +70,10 @@ SHOULDER_LIFT_ZERO = 90.0
 # Flip this only if the simulator and the real robot disagree again.
 SHOULDER_LIFT_SIGN = +1.0
 
-# Elbow Y (bend) value at which the arm is straight.  The camera tracker (and the
-# robot) send 100 for a straight arm and smaller values as the elbow bends
-# (2026-12-18, checked against a camera recording).  Set to 0.0 if 0 means straight.
-ELBOW_STRAIGHT_AT = 100.0
+# Elbow Y (bend) value at which the arm is straight.  On the real robot 0 is straight
+# and larger values bend the elbow (2026-12-23, checked against the robot; the camera
+# mapping follows it).  Set to 100.0 if 100 means straight.
+ELBOW_STRAIGHT_AT = 0.0
 
 # The two arms are built as mirror images, so the drawing mirrors the whole arm
 # (same command -> mirror-symmetric motion). If on the real robot a joint of the

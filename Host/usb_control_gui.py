@@ -25,6 +25,13 @@ except Exception as exc:  # simulator is optional
     ArmSimulatorWindow = None
     _sim_import_error = exc
 
+try:
+    import motion_recorder
+    _rec_import_error = None
+except Exception as exc:  # recorder is optional
+    motion_recorder = None
+    _rec_import_error = exc
+
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 
@@ -84,15 +91,28 @@ ARM_SLIDER_DEFAULTS = {
     "m6_vel": 1.5,
 }
 # Robot zero pose = person's T-pose (arms stretched out to the sides).
-# el_y 100 = straight elbow (same convention as the camera mapping and the simulator).
+# el_y 0 = straight elbow, larger = more bent (real robot convention, checked 2026-12-23;
+# the camera mapping and the simulator follow it).
 ARM_TPOSE = {
     "m1_pos_deg": 0.0,
     "sh_x_deg": 0.0,
     "sh_y_deg": 0.0,
     "el_x_deg": 0.0,
-    "el_y_deg": 100.0,
+    "el_y_deg": 0.0,
     "m6_pos_deg": 0.0,
 }
+# Hard safety limits (deg) applied to EVERY command sent to the Teensy, whatever the sliders,
+# the camera mapping or a timeline say. Keep them inside the mechanical range of GF3.
+SAFE_LIMITS = {
+    "m1_pos_deg": (-90.0, 90.0),
+    "sh_x_deg": (-60.0, 60.0),
+    "sh_y_deg": (-90.0, 90.0),
+    "el_x_deg": (-60.0, 60.0),
+    "el_y_deg": (0.0, 100.0),
+    "m6_pos_deg": (-45.0, 45.0),     # wrist side-to-side tilt
+}
+# Fastest the camera may move each joint (deg/s). M1/M7 has its own "Sh Z Max deg/s".
+CAMERA_MAX_RATE = {"sh_x": 90.0, "sh_y": 90.0, "el_x": 90.0, "el_y": 120.0, "m6": 60.0}
 TPOSE_COUNTDOWN_S = 3.0
 TPOSE_HOLD_S = 0.5        # after the countdown, the T-pose must be held this long
 TPOSE_TIMEOUT_S = 10.0    # give up if no T-pose is seen within this time after the countdown
@@ -100,8 +120,8 @@ TPOSE_TIMEOUT_S = 10.0    # give up if no T-pose is seen within this time after 
 TPOSE_ZERO_KEYS = {
     "sh_x": (0.0, -90.0, 90.0),
     "el_x": (0.0, -90.0, 90.0),
-    "el_y": (100.0, 0.0, 100.0),
-    "m6": (0.0, -90.0, 90.0),
+    "el_y": (0.0, 0.0, 100.0),
+    "m6": (0.0, -45.0, 45.0),
 }
 
 ARM_CENTER_POSE = {
@@ -258,6 +278,13 @@ class GF3UsbControlGui:
         self.camera_smoothing_var = tk.DoubleVar(value=0.35)
         # Which robot arm the camera drives: "L", "R" or "LR"
         self.camera_target_var = tk.StringVar(value="LR")
+        self.wrist_source_var = tk.StringVar(value="Bend as seen")
+        # Which joint groups follow the camera. Unticked groups keep their slider value.
+        self.camera_follow = {
+            "shoulder": tk.BooleanVar(value=True),   # M1/M7, Shoulder X, Shoulder Y
+            "elbow": tk.BooleanVar(value=True),      # Elbow X, Elbow Y
+            "wrist": tk.BooleanVar(value=True),      # M6/M12
+        }
         # Pose source: this app's own webcam + MediaPipe, or the BodyTracker3D server
         # (YOLO + MediaPipe full, metric 3D "world" landmarks over WebSocket)
         self.camera_source_var = tk.StringVar(value="BodyTracker3D")
@@ -279,6 +306,8 @@ class GF3UsbControlGui:
         # Smoothing state per body side ("R" / "L" landmark set), so both arms can be tracked
         self.camera_filtered_angles = {}
         self.camera_wrist_history = {"R": deque(maxlen=5), "L": deque(maxlen=5)}
+        self.camera_wrist_dev_history = {"R": deque(maxlen=5), "L": deque(maxlen=5)}
+        self.camera_rate_state = {}   # (arm, key) -> (value, time) for CAMERA_MAX_RATE
         self.camera_m1_state = {}   # per robot arm: last M1/M7 value sent by the camera
         # Forward/back swing from how short the upper arm looks on screen (no depth guess):
         # ref = on-screen upper-arm length / shoulder width when the arm is in the image plane
@@ -302,8 +331,8 @@ class GF3UsbControlGui:
             "el_x_max": tk.DoubleVar(value=60.0),
             "el_y_min": tk.DoubleVar(value=0.0),
             "el_y_max": tk.DoubleVar(value=100.0),
-            "m6_min": tk.DoubleVar(value=-90.0),
-            "m6_max": tk.DoubleVar(value=90.0),
+            "m6_min": tk.DoubleVar(value=-30.0),   # wrist tilt range from the camera (conservative)
+            "m6_max": tk.DoubleVar(value=30.0),
             # Shoulder Z (M1/M7) = forward/back swing of the upper arm seen from above.
             # 0 = arm out to the side.  Gain -1: arm forward -> negative M1/M7, which the
             # simulator draws as forward (simulator: + = backward).  Use +1 if the robot is opposite.
@@ -319,7 +348,7 @@ class GF3UsbControlGui:
             "sh_y_in_min": tk.DoubleVar(value=20.0),
             "sh_y_in_zero": tk.DoubleVar(value=90.0),
             "sh_y_in_max": tk.DoubleVar(value=180.0),
-            "wrist_gain": tk.DoubleVar(value=1.6),
+            "wrist_gain": tk.DoubleVar(value=8.0),
             "el_x_scale": tk.DoubleVar(value=70.0),
             "sh_x_deadband": tk.DoubleVar(value=4.0),
             "sh_x_tanh_scale": tk.DoubleVar(value=35.0),
@@ -327,6 +356,7 @@ class GF3UsbControlGui:
 
         self._build_ui()
         self._refresh_ports()
+        self.root.after(2000, self._auto_refresh_ports)
 
         self.last_send = 0.0
         self.last_enable_refresh = 0.0
@@ -362,7 +392,7 @@ class GF3UsbControlGui:
         top.pack(fill=tk.X)
 
         ttk.Label(top, text="Port").pack(side=tk.LEFT)
-        self.port_combo = ttk.Combobox(top, textvariable=self.port_var, width=18, state="readonly")
+        self.port_combo = ttk.Combobox(top, textvariable=self.port_var, width=34, state="readonly")
         self.port_combo.pack(side=tk.LEFT, padx=4)
         ttk.Button(top, text="Refresh", command=self._refresh_ports).pack(side=tk.LEFT, padx=4)
 
@@ -498,6 +528,11 @@ class GF3UsbControlGui:
         ttk.Button(btns, text="Timeline Editor", command=self._open_timeline_editor).pack(side=tk.LEFT, padx=10)
         ttk.Button(btns, text="Camera Arm Tracker", command=self._open_camera_tracker).pack(side=tk.LEFT, padx=4)
         ttk.Button(btns, text="Simulator", command=self._open_simulator).pack(side=tk.LEFT, padx=4)
+        self.record_btn = tk.Button(btns, text="\u25cf Record", fg="#c00000", command=self._toggle_recording)
+        self.record_btn.pack(side=tk.LEFT, padx=(10, 4))
+        ttk.Button(btns, text="Takes", command=self._open_take_editor).pack(side=tk.LEFT, padx=4)
+        self.record_status_var = tk.StringVar(value="")
+        ttk.Label(btns, textvariable=self.record_status_var, foreground="#c00000").pack(side=tk.LEFT, padx=4)
         ttk.Label(btns, textvariable=self.timeline_status_var, foreground="#1d3557").pack(side=tk.LEFT, padx=8)
 
     def _build_graphs(self, parent: ttk.Frame) -> None:
@@ -574,12 +609,43 @@ class GF3UsbControlGui:
             self.detail_plots[m]["canvas"] = canvas
             self.graph_canvases.append(canvas)
 
-    def _refresh_ports(self) -> None:
-        ports = [p.device for p in serial.tools.list_ports.comports()]
-        self.port_combo["values"] = ports
+    @staticmethod
+    def _port_kind(p) -> str:
+        """Teensy / CAN adapter (fdcanusb) / other, from USB IDs and descriptions."""
+        text = f"{p.description or ''} {p.manufacturer or ''} {p.product or ''} {p.hwid or ''}".lower()
+        if getattr(p, "vid", None) == 0x16C0 or "teensy" in text or "pjrc" in text:
+            return "Teensy"
+        if "fdcanusb" in text or "mjbots" in text:
+            return "CAN adapter (not for this program)"
+        return (p.description or "serial port").strip()
+
+    def _refresh_ports(self, quiet: bool = False) -> None:
+        """List ports as 'COM9 — Teensy' and pick the Teensy automatically.
+
+        Called at start-up, by the Refresh button, and every 2 s while disconnected,
+        so a Teensy plugged in later is found without pressing anything.
+        """
+        infos = list(serial.tools.list_ports.comports())
+        rank = {"Teensy": 0}
+        infos.sort(key=lambda p: (rank.get(self._port_kind(p), 2 if "CAN adapter" in self._port_kind(p) else 1), p.device))
+        labels = [f"{p.device} — {self._port_kind(p)}" for p in infos]
+        self.port_combo["values"] = labels
         current = self.port_var.get()
-        if ports and (not current or current not in ports):
-            self.port_var.set(ports[0])
+        teensy = [lab for lab in labels if lab.endswith("— Teensy")]
+        if teensy and current not in teensy:
+            self.port_var.set(teensy[0])          # always prefer a Teensy
+        elif labels and current not in labels:
+            self.port_var.set(labels[0])
+        elif not labels:
+            self.port_var.set("")
+
+    def _auto_refresh_ports(self) -> None:
+        try:
+            if self.serial_port is None:
+                self._refresh_ports(quiet=True)
+        except Exception:
+            pass
+        self.root.after(2000, self._auto_refresh_ports)
 
     def _toggle_connection(self) -> None:
         if self.serial_port is None:
@@ -588,7 +654,7 @@ class GF3UsbControlGui:
             self._disconnect()
 
     def _connect(self) -> None:
-        port = self.port_var.get().strip()
+        port = self.port_var.get().split(" — ")[0].strip()
         if not port:
             messagebox.showerror("Port Error", "Select a serial port first")
             return
@@ -695,6 +761,75 @@ class GF3UsbControlGui:
             sim.lift()
             return
         self.simulator = ArmSimulatorWindow(self.root, self._sim_target_pose, self._sim_actual_pose)
+
+    # ——— Recording (motion_recorder.py) ———
+    def _recorded_cmd_pose(self) -> dict:
+        """Commanded pose as actually sent: sliders clamped by SAFE_LIMITS."""
+        out = {}
+        sim_key = {"z": "m1_pos_deg", "sh_x": "sh_x_deg", "sh_y": "sh_y_deg",
+                   "el_x": "el_x_deg", "el_y": "el_y_deg", "w": "m6_pos_deg"}
+        for tag, pose in self._sim_target_pose().items():
+            q = {}
+            for k, v in pose.items():
+                lim = SAFE_LIMITS.get(sim_key.get(k, ""))
+                q[k] = round(max(lim[0], min(lim[1], v)) if lim else v, 3)
+            out[tag] = q
+        return out
+
+    def _get_recorder(self):
+        if motion_recorder is None:
+            messagebox.showerror("Recorder", f"motion_recorder.py could not be loaded:\n{_rec_import_error}")
+            return None
+        if getattr(self, "recorder", None) is None:
+            self.recorder = motion_recorder.MotionRecorder(self.root, self._recorded_cmd_pose, self._sim_actual_pose)
+        return self.recorder
+
+    def _toggle_recording(self) -> None:
+        rec = self._get_recorder()
+        if rec is None:
+            return
+        if not rec.recording:
+            rec.start()
+            self.record_btn.configure(text="\u25a0 Stop recording", bg="#ffdddd")
+            self._update_record_status()
+            return
+        self.record_btn.configure(text="\u25cf Record", bg=self.root.cget("bg"))
+        self.record_status_var.set("")
+        take = rec.stop(ask_name=True)
+        if take is not None:
+            self._log_event("REC", f"take_saved name={take.name} frames={len(take.frames)}")
+            self._open_take_editor(take)
+
+    def _update_record_status(self) -> None:
+        rec = getattr(self, "recorder", None)
+        if rec is None or not rec.recording:
+            return
+        n = len(rec.take.frames) if rec.take else 0
+        self.record_status_var.set(f"REC {rec.elapsed():5.1f} s  ({n} frames)")
+        self.root.after(250, self._update_record_status)
+
+    def _record_camera_frame(self, frame) -> None:
+        rec = getattr(self, "recorder", None)
+        if rec is not None and rec.recording:
+            rec.feed_camera(frame)
+
+    def _open_take_editor(self, take=None) -> None:
+        if motion_recorder is None:
+            messagebox.showerror("Takes", f"motion_recorder.py could not be loaded:\n{_rec_import_error}")
+            return
+        ed = getattr(self, "take_editor", None)
+        try:
+            alive = ed is not None and bool(ed.win.winfo_exists())
+        except Exception:
+            alive = False
+        if not alive:
+            self.take_editor = motion_recorder.TakeEditor(self)
+        else:
+            ed.win.deiconify()
+            ed.win.lift()
+            ed.refresh_list()
+        if take is not None:
+            self.take_editor.open_take(take)
 
     def _sim_target_pose(self) -> dict:
         out = {}
@@ -1231,6 +1366,17 @@ class GF3UsbControlGui:
             state="readonly",
         ).pack(side=tk.LEFT)
 
+        row_follow = ttk.Frame(container)
+        row_follow.pack(fill=tk.X, pady=(8, 0))
+        ttk.Label(row_follow, text="Follow camera:").pack(side=tk.LEFT)
+        for key, label in (("shoulder", "Shoulder (M1, Sh X, Sh Y)"), ("elbow", "Elbow (El X, El Y)"),
+                           ("wrist", "Wrist (M6)")):
+            ttk.Checkbutton(row_follow, text=label, variable=self.camera_follow[key]).pack(side=tk.LEFT, padx=6)
+        ttk.Label(row_follow, text="(unticked = hold the slider value)", foreground="#666").pack(side=tk.LEFT, padx=6)
+        ttk.Label(row_follow, text="Wrist from").pack(side=tk.LEFT, padx=(12, 2))
+        ttk.Combobox(row_follow, textvariable=self.wrist_source_var, values=("Bend as seen", "Side tilt (3D)"),
+                     width=14, state="readonly").pack(side=tk.LEFT)
+
         row2 = ttk.Frame(container)
         row2.pack(fill=tk.X, pady=(10, 0))
         ttk.Label(row2, text="Smoothing").pack(side=tk.LEFT)
@@ -1391,9 +1537,15 @@ class GF3UsbControlGui:
         return hi, lo
 
     def _map_camera_angles(self, angles: dict) -> dict:
-        # Wrist gain tuned for usable travel without instant saturation.
-        wrist_gain = self._get_map_var("wrist_gain", 1.6)
-        m6_from_wrist_flex = angles["wrist_flex"] * wrist_gain
+        # M6/M12 = wrist side-to-side tilt (radial/ulnar deviation, 2026-12-23).
+        # 5 deg deadband so a resting hand does not twitch the wrist; then gain, then the M6 range.
+        wrist_gain = self._get_map_var("wrist_gain", 8.0)
+        # Wrist source: "Bend as seen" = hand-arm bend on screen (default, steadier);
+        #               "Side tilt (3D)" = radial/ulnar deviation in the palm plane.
+        src_key = "wrist_flex" if self.wrist_source_var.get().startswith("Bend") else "wrist_dev"
+        dev = float(angles.get(src_key, 0.0))
+        dev = 0.0 if abs(dev) < 5.0 else math.copysign(abs(dev) - 5.0, dev)
+        m6_from_wrist_flex = dev * wrist_gain
         shoulder_z_offset_deg = self._get_map_var("sh_z_offset", 0.0)
         shoulder_z_gain = self._get_map_var("sh_z_gain", -1.0)
 
@@ -1402,7 +1554,7 @@ class GF3UsbControlGui:
         sh_y_min, sh_y_max = self._ordered_range("sh_y_min", "sh_y_max", -90.0, 90.0)
         el_x_min, el_x_max = self._ordered_range("el_x_min", "el_x_max", -60.0, 60.0)
         el_y_min, el_y_max = self._ordered_range("el_y_min", "el_y_max", 0.0, 100.0)
-        m6_min, m6_max = self._ordered_range("m6_min", "m6_max", -90.0, 90.0)
+        m6_min, m6_max = self._ordered_range("m6_min", "m6_max", -30.0, 30.0)
 
         sh_y_in_min = self._get_map_var("sh_y_in_min", 20.0)
         sh_y_in_zero = self._get_map_var("sh_y_in_zero", 90.0)
@@ -1424,12 +1576,13 @@ class GF3UsbControlGui:
 
         # Elbow mappings:
         # - el_x <- wrist rotation around lower-arm axis (mapped to -60..60)
-        # - el_y <- angle between upper arm and lower arm (mapped to 0..100)
+        # - el_y <- elbow bend: straight arm (180 deg between upper and lower arm) -> 0,
+        #           bent further -> up to 100 (real robot: 0 = straight, 2026-12-23)
         # Soft-saturating map keeps center sensitivity while avoiding hard pinning.
         el_x_center = 0.5 * (el_x_min + el_x_max)
         el_x_half = 0.5 * (el_x_max - el_x_min)
         elbow_x_from_wrist_axis = el_x_center + el_x_half * math.tanh(float(angles["wrist_axis_roll"]) / el_x_scale)
-        elbow_y_from_flex = self._map_value(float(angles["elbow_flex"]), 0.0, 180.0, el_y_min, el_y_max)
+        elbow_y_from_flex = self._map_value(float(angles["elbow_flex"]), 180.0, 0.0, el_y_min, el_y_max)
 
         # Shoulder X mapping:
         # 1) confidence weighting by elbow bend (less reliable when arm is straight),
@@ -1662,12 +1815,13 @@ class GF3UsbControlGui:
 
     class _MirroredLandmark:
         """Body-side mirror (x -> 1 - x) so the left arm uses the exact same math as the right."""
-        __slots__ = ("x", "y", "z")
+        __slots__ = ("x", "y", "z", "visibility")
 
         def __init__(self, lm):
             self.x = 1.0 - float(lm.x)
             self.y = float(lm.y)
             self.z = float(lm.z)
+            self.visibility = float(getattr(lm, "visibility", 1.0) or 0.0)
 
     def _arm_landmarks(self, landmarks, side: str):
         pts = [landmarks[i] for i in self.ARM_LANDMARKS[side]]
@@ -1833,8 +1987,14 @@ class GF3UsbControlGui:
         # 2D wrist angle (image plane) to match overlay segments exactly.
         # Use distal forearm direction (Elbow->Wrist), so straight pose is near 0 deg
         # instead of flipping around +/-180.
-        fore_2d_from_wrist = (rw.x - re.x, rw.y - re.y)
-        tip_2d_from_wrist = (ri.x - rw.x, ri.y - rw.y)
+        # Hand-arm bend as seen by the camera: forearm (elbow -> wrist) vs hand
+        # (wrist -> midpoint of index and pinky knuckles), signed, in the image plane.
+        # Straight hand = 0. x is scaled by the image aspect so angles are true on screen.
+        asp = 1.0 if self.camera_world_mode else float(self.camera_aspect)
+        hx = (ri.x + rp.x) * 0.5 - rw.x
+        hy = (ri.y + rp.y) * 0.5 - rw.y
+        fore_2d_from_wrist = ((rw.x - re.x) * asp, rw.y - re.y)
+        tip_2d_from_wrist = (hx * asp, hy)
         wrist_flex = self._signed_angle_2d(fore_2d_from_wrist, tip_2d_from_wrist)
 
         # Wrist rotation around lower-arm axis (pronation/supination proxy).
@@ -1870,6 +2030,23 @@ class GF3UsbControlGui:
 
         forearm_roll = math.degrees(math.atan2(fore[1], fore[0] + 1e-9))
 
+        # Wrist side-to-side tilt (radial/ulnar deviation) for M6/M12:
+        # in the palm plane (forearm direction e1, thumb-side direction e2) the angle of the
+        # hand direction (wrist -> between index and pinky knuckles). + = toward the thumb side.
+        wrist_dev = 0.0
+        e1, e1_len = self._vec_norm(fore)
+        if e1_len > 1e-6:
+            hand_dir = ((ri.x + rp.x) * 0.5 - rw.x, (ri.y + rp.y) * 0.5 - rw.y, (ri.z + rp.z) * 0.5 - rw.z)
+            a = hand_side
+            a_along = sum(a[i] * e1[i] for i in range(3))
+            e2_raw = tuple(a[i] - a_along * e1[i] for i in range(3))
+            e2, e2_len = self._vec_norm(e2_raw)
+            if e2_len > 1e-6:
+                x = sum(hand_dir[i] * e1[i] for i in range(3))
+                y = sum(hand_dir[i] * e2[i] for i in range(3))
+                if abs(x) + abs(y) > 1e-6:
+                    wrist_dev = self._clamp(math.degrees(math.atan2(y, x)), -60.0, 60.0)
+
         return {
             "shoulder_yaw": shoulder_yaw,
             "shoulder_pitch": shoulder_pitch,
@@ -1881,6 +2058,9 @@ class GF3UsbControlGui:
             "shoulder_x_axial": shoulder_x_axial,
             "elbow_flex": elbow_flex,
             "wrist_flex": wrist_flex,
+            "wrist_dev": wrist_dev,
+            # how sure the tracker is about the hand points (wrist, index, pinky); 0..1
+            "hand_vis": min(float(getattr(p, "visibility", 1.0) or 0.0) for p in (rw, ri, rp)),
             "wrist_axis_roll": wrist_axis_roll,
             "forearm_roll": forearm_roll,
         }
@@ -1892,6 +2072,9 @@ class GF3UsbControlGui:
         history.append(wrist_raw)
         angles = dict(angles)
         angles["wrist_flex"] = self._median(history)
+        dev_hist = self.camera_wrist_dev_history.setdefault(side, deque(maxlen=5))
+        dev_hist.append(float(angles.get("wrist_dev", 0.0)))
+        angles["wrist_dev"] = self._median(dev_hist)
 
         filtered = self.camera_filtered_angles.get(side)
         if filtered is None:
@@ -1923,7 +2106,7 @@ class GF3UsbControlGui:
         out = {}
         for key, val in angles.items():
             prev = filtered.get(key, val)
-            if key == "wrist_flex":
+            if key in ("wrist_flex", "wrist_dev"):
                 # Adaptive wrist smoothing: stable at rest, responsive in motion.
                 wrist_alpha_base = min(0.95, max(0.55, a))
                 out[key] = smooth_signed_adaptive(prev, float(val), wrist_alpha_base, fast_threshold=10.0)
@@ -1937,6 +2120,8 @@ class GF3UsbControlGui:
 
     # Below this confidence (upper arm within ~35 deg of vertical) the swing is not trusted
     SHOULDER_SWING_MIN_CONF = 0.55
+    # Below this landmark visibility the hand points are ignored and the wrist holds its position
+    HAND_MIN_VIS = 0.5
 
     def _stabilize_m1(self, arm: str, target: float, conf: float) -> float:
         """M1/M7 from the camera: hold while the arm is near vertical, then rate-limit.
@@ -1961,6 +2146,19 @@ class GF3UsbControlGui:
         state["value"], state["t"] = value, now
         return value
 
+    def _rate_limit(self, arm: str, key: str, target: float, rate: float) -> float:
+        """Move a camera-driven joint toward target no faster than rate deg/s."""
+        now = time.time()
+        prev, t = self.camera_rate_state.get((arm, key), (None, None))
+        if prev is None:
+            self.camera_rate_state[(arm, key)] = (target, now)
+            return target
+        dt = min(0.2, max(0.0, now - t))
+        step = rate * dt
+        value = prev + max(-step, min(step, target - prev))
+        self.camera_rate_state[(arm, key)] = (value, now)
+        return value
+
     def _apply_camera_angles(self, mapped_by_arm: dict) -> None:
         """mapped_by_arm: {"L": mapped values for robot left arm, "R": ... right arm}"""
         if self.timeline_playing:
@@ -1970,12 +2168,16 @@ class GF3UsbControlGui:
             if mapped is None:
                 continue
             prefix = "" if arm == "L" else "r_"
-            self.slider_vars[prefix + "m1_pos_deg"].set(mapped["m1"])
-            self.slider_vars[prefix + "sh_x_deg"].set(mapped["sh_x"])
-            self.slider_vars[prefix + "sh_y_deg"].set(mapped["sh_y"])
-            self.slider_vars[prefix + "el_x_deg"].set(mapped["el_x"])
-            self.slider_vars[prefix + "el_y_deg"].set(mapped["el_y"])
-            self.slider_vars[prefix + "m6_pos_deg"].set(mapped["m6"])
+            follow = {k: bool(v.get()) for k, v in self.camera_follow.items()}
+            if follow["shoulder"]:
+                self.slider_vars[prefix + "m1_pos_deg"].set(mapped["m1"])
+                self.slider_vars[prefix + "sh_x_deg"].set(mapped["sh_x"])
+                self.slider_vars[prefix + "sh_y_deg"].set(mapped["sh_y"])
+            if follow["elbow"]:
+                self.slider_vars[prefix + "el_x_deg"].set(mapped["el_x"])
+                self.slider_vars[prefix + "el_y_deg"].set(mapped["el_y"])
+            if follow["wrist"] and mapped.get("hand_ok", True):
+                self.slider_vars[prefix + "m6_pos_deg"].set(mapped["m6"])
         self._control_dirty = True
 
     def _process_pose_frame(self, landmarks, frame, last_no_pose_ui_update: float) -> float:
@@ -2002,6 +2204,13 @@ class GF3UsbControlGui:
                     _t, lo, hi = TPOSE_ZERO_KEYS[key]
                     m[key] = self._clamp(m[key] + off, lo, hi)
                 m["m1"] = self._stabilize_m1(arm, m["m1"], float(smoothed.get("shoulder_swing_conf", 0.0)))
+                # Hand points not trusted (hand hidden, blurred, out of frame): hold the wrist where it is.
+                m["hand_ok"] = float(smoothed.get("hand_vis", 1.0)) >= self.HAND_MIN_VIS
+                if not m["hand_ok"]:
+                    held = self.camera_rate_state.get((arm, "m6"), (None, None))[0]
+                    m["m6"] = held if held is not None else 0.0
+                for key, rate in CAMERA_MAX_RATE.items():
+                    m[key] = self._rate_limit(arm, key, m[key], rate)
                 angles_by_arm[arm] = m
                 if self.camera_overlay_enabled and not self.camera_world_mode:
                     self._draw_arm_debug_overlay(frame, landmarks, smoothed, m, side=side,
@@ -2009,7 +2218,7 @@ class GF3UsbControlGui:
                 elif self.camera_overlay_enabled:
                     row = 0 if arm == robot_arms[0] else 1
                     txt = (f"[robot {arm}] m1={m['m1']:+.0f} shx={m['sh_x']:+.0f} shy={m['sh_y']:+.0f} "
-                           f"elx={m['el_x']:+.0f} ely={m['el_y']:.0f} m6={m['m6']:+.0f} "
+                           f"elx={m['el_x']:+.0f} ely={m['el_y']:.0f} m6={m['m6']:+.0f}{'' if m['hand_ok'] else '(hand?)'} "
                            f"swing={smoothed.get('shoulder_swing', 0.0):+.0f}")
                     cv2.putText(frame, txt, (8, 20 + row * 20), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 2)
                     cv2.putText(frame, txt, (8, 20 + row * 20), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (20, 20, 20), 1)
@@ -2173,6 +2382,7 @@ class GF3UsbControlGui:
                     people = data.get("people") or []
                     landmarks = [self._WorldLM(v) for v in people[0]["lm"]] if people else None
                     last_no_pose_ui_update = self._process_pose_frame(landmarks, frame, last_no_pose_ui_update)
+                    self._record_camera_frame(frame)
                     if preview_enabled:
                         try:
                             cv2.imshow("GF3 Camera Arm Tracker", frame)
@@ -2274,6 +2484,7 @@ class GF3UsbControlGui:
                         landmarks = result.pose_landmarks.landmark
 
                 last_no_pose_ui_update = self._process_pose_frame(landmarks, frame, last_no_pose_ui_update)
+                self._record_camera_frame(frame)
 
                 if preview_enabled:
                     try:
@@ -2391,7 +2602,10 @@ class GF3UsbControlGui:
             self.root.after(30, self._control_tick)
 
     def _arm_ctrl_fields(self, prefix: str) -> str:
-        v = lambda key: self.slider_vars[prefix + key].get()
+        def v(key):
+            val = float(self.slider_vars[prefix + key].get())
+            lim = SAFE_LIMITS.get(key)
+            return max(lim[0], min(lim[1], val)) if lim else val
         return (
             f"{v('m1_pos_deg') / 360.0:.5f} {v('m1_vel'):.3f} "
             f"{v('sh_x_deg') / 360.0:.5f} {v('sh_y_deg') / 360.0:.5f} {v('sh_vel'):.3f} "
@@ -2647,6 +2861,9 @@ def main() -> None:
     print(f"[SESSION] GUI log file: {app.log_path}", flush=True)
 
     def on_close() -> None:
+        rec = getattr(app, "recorder", None)
+        if rec is not None and rec.recording:
+            rec.stop(ask_name=False)   # keep the take under its automatic name
         app._stop_camera_tracker()
         app._stop_bt3d_server()
         app._disconnect()

@@ -67,6 +67,11 @@ The end is either **🎉 Done** or **🩺 Problems found** with the failing step
 - If a step really seems frozen with no "still waiting" line for over a minute: press **■ Stop** in the app
   (or `Ctrl+C` in PowerShell), power-cycle the motor and run the same command again. Setup is safe to repeat.
 
+### tview from the app
+- **tview (this motor)** opens the motor number chosen above.
+- **tview (all motors)** finds every motor on the bus and opens them all (several motors may be connected for this).
+- Close tview before running setup again — they share the port.
+
 ## 3. After setup
 
 1. Label the motor with its tag (e.g. `ACT-0035`) — shown at the top of the setup output.

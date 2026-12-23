@@ -119,7 +119,8 @@ class App(tk.Tk):
         self.btn_setup.pack(side="left", padx=4)
         ttk.Button(b, text="Verify", command=self.do_verify).pack(side="left", padx=4)
         ttk.Button(b, text="Fix ID", command=self.do_fixid).pack(side="left", padx=4)
-        ttk.Button(b, text="Open tview", command=self.do_tview).pack(side="left", padx=4)
+        ttk.Button(b, text="tview (this motor)", command=self.do_tview).pack(side="left", padx=4)
+        ttk.Button(b, text="tview (all motors)", command=lambda: self.do_tview(all_motors=True)).pack(side="left", padx=4)
         ttk.Button(b, text="Show map", command=self.do_map).pack(side="left", padx=4)
         ttk.Button(b, text="Manual", command=self.do_manual).pack(side="left", padx=4)
         self.btn_stop = ttk.Button(b, text="■ Stop", command=self.do_stop, state="disabled")
@@ -257,11 +258,13 @@ class App(tk.Tk):
                                                  "Only one motor may be connected."):
             self._run(["fixid", "--id", str(tid)], f"ID → {tid}")
 
-    def do_tview(self):
+    def do_tview(self, all_motors: bool = False):
         if self.proc and self.proc.poll() is None:
             messagebox.showwarning("Busy", "Open tview after the hospital job has finished (they share the port).")
             return
-        cmd = [sys.executable, "-m", "moteus_gui.tview", *self._transport(), "--target", str(self._target_id())]
+        cmd = [sys.executable, "-m", "moteus_gui.tview", *self._transport()]
+        if not all_motors:
+            cmd += ["--target", str(self._target_id())]   # without --target tview finds every motor on the bus
         kw = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
         try:
             subprocess.Popen(cmd, cwd=HERE, **kw)

@@ -52,13 +52,19 @@ python usb_control_gui.py
   Confidence < 0.55 → 0, rate limit (`Sh Z Max deg/s` 60), no backward motion by default (`Sh Z Allow Back` 0), `Sh Z Gain` −1.
   Holds 0 when the body turns sideways.
 - Elbow: 2D/3D blend (more 3D weight when the arm points at the camera).
+  **Elbow Y: 0 = straight, larger = more bent** (real robot convention, fixed 2026-12-23 — the robot bent when the person straightened).
+- Wrist M6/M12 = **side-to-side tilt** (radial/ulnar deviation, toward thumb = +), from the hand landmarks
+  (wrist, index, pinky) in the palm plane. 5° deadband, `Wrist Gain` 1.0, camera range ±30°.
+- **Safety limits (2026-12-23):** every command sent to the Teensy is clamped to `SAFE_LIMITS`
+  (M1 ±90, Sh X ±60, Sh Y ±90, El X ±60, El Y 0–100, wrist ±45) whatever the sliders or camera say,
+  and camera-driven joints move no faster than `CAMERA_MAX_RATE` (60–120 °/s; wrist 60 °/s).
 - **Calibrate T-pose** button: 3 s countdown → captures once the T-pose is held for 0.5 s (waits up to 10 s).
   Sets per-arm zero offsets, `Sh Y In Zero` and the swing reference length, and moves the sliders and simulator to the T-pose.
 
 ### Simulator (`Host/arm_simulator.py`)
 - 3D view shaped like GF-3 (pole, chest, head, hands), display only.
 - `SHOULDER_LIFT_SIGN = +1` (confirmed against the real robot on 2026-12-18).
-- `ELBOW_STRAIGHT_AT = 100` (Elbow Y 100 = arm straight).
+- `ELBOW_STRAIGHT_AT = 0` (Elbow Y 0 = arm straight, matches the robot). Wrist drawn as side-to-side tilt.
 
 ## 4. robot-hospital (separate repository, not part of this branch)
 
@@ -84,3 +90,9 @@ Known issues (for 권병준's team):
 - [ ] Motor 6: retest after reconnecting its fan (it overheated with the fan off). Finish setting up motors 12 and 7.
 - [ ] Right-arm sign / zero / limit calibration.
 - [ ] Clean up robot-hospital registry tags.
+
+## 2026-12-23 — Motion recording and take editor
+- Wrist gain default is now 8 (was 1).
+- New `Host/motion_recorder.py`, opened from the control program:
+  - **● Record / ■ Stop recording**: records 20 frames per second of the commanded pose (as sent, within the safety limits), the actual encoder pose (when connected) and the camera image with its overlay. On stop, you name the take. Saved in `Host/takes/<name>/` (not uploaded to GitHub).
+  - **Takes** window: list of takes (rename, duplicate, delete, open folder); camera image and simulator view of each frame; joint graph; set In / Out; cut / copy / delete / paste frames (also between takes); undo; save; preview; **Play on robot** (moves slowly at 30°/s to the first frame, safety limits apply, camera stops driving the sliders while playing); **Export video** (camera | simulator side by side, MP4).
